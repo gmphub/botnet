@@ -1,0 +1,42 @@
+name: daily-post
+on:
+  schedule:
+    # Italy: 09:30 Europe/Rome (CET, winter = UTC+1) -> 08:30 UTC
+    - cron: "30 8 * * *"
+    # Brazil: 12:00 America/Sao_Paulo (BRT, UTC-3, no nationwide DST now) -> 15:00 UTC
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "it or pt"
+        default: "it"
+        required: false
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      BOT_ENV: ${{ secrets.BOT_ENV }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Publish today's approved post
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 8 * * *") L=it ;;
+            "0 15 * * *") L=pt ;;
+            *) L="${{ github.event.inputs.lang }}" ;;
+          esac
+          python publish.py run --lang "$L"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          git commit -m "chore: update posted state" || true
+          git push || true
