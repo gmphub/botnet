@@ -6,7 +6,7 @@
   <title>Fluencia Bot Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f3ef;
@@ -23,10 +23,9 @@
       --btn-bg: #ebeae5;
       --btn-ink: #1a1916;
       --nav-bg: rgba(252,251,248,0.88);
-      --cmd-bg: #1e1e1c;
-      --cmd-ink: #e8e7e2;
-      --cmd-muted: #9a9890;
       --accent: #2d2c28;
+      --btn-primary-bg: #1a1916;
+      --btn-primary-ink: #f4f3ef;
     }
     [data-theme="dark"] {
       --bg: #121210;
@@ -43,10 +42,9 @@
       --btn-bg: #2c2b26;
       --btn-ink: #eae8e1;
       --nav-bg: rgba(18,18,16,0.92);
-      --cmd-bg: #0d0d0c;
-      --cmd-ink: #e8e7e2;
-      --cmd-muted: #8a8880;
       --accent: #f5f4ef;
+      --btn-primary-bg: #eae8e1;
+      --btn-primary-ink: #121210;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -117,7 +115,6 @@
     }
     .theme-btn:hover { border-color: var(--muted); }
 
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -214,7 +211,7 @@
     }
     .nav-clear:hover { color: var(--ink); }
 
-    /* Command panel */
+    /* Control room / command panel as buttons */
     .cmd-panel {
       margin-bottom: 2.5rem;
       border: 1px solid var(--line);
@@ -224,71 +221,91 @@
       box-shadow: 0 8px 40px -24px rgba(0,0,0,0.2);
     }
     .cmd-head {
-      padding: 1.25rem 1.5rem 1rem;
+      padding: 1.35rem 1.5rem 1.1rem;
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: 1rem;
+      background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 100%);
     }
     .cmd-head h2 {
       font-family: "Fraunces", serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 600;
       margin: 0;
       letter-spacing: -0.02em;
     }
-    .cmd-head p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.88rem; max-width: 52rem; }
-    .cmd-body { padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 1.5rem; }
+    .cmd-head p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9rem; max-width: 52rem; }
+    .cmd-body { padding: 1.5rem; display: grid; gap: 2rem; }
     @media (min-width: 900px) { .cmd-body { grid-template-columns: 1fr 1fr; } }
-    .cmd-block h3 {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
+    .cmd-group h3 {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 0.75rem;
+      margin: 0 0 1rem;
       font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .cmd-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-    .cmd-links a {
+    .cmd-group h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      max-width: 120px;
+    }
+    .btn-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn-action {
+      appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      color: var(--it);
-      font-weight: 500;
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-    .cmd-links a:hover { text-decoration: underline; }
-    .cmd-snippet {
-      background: var(--cmd-bg);
-      color: var(--cmd-ink);
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 10px;
-      padding: 1rem 1.1rem;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.72rem;
-      line-height: 1.65;
-      overflow-x: auto;
-      white-space: pre;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .cmd-snippet .c { color: var(--cmd-muted); }
-    .cmd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.65rem; }
-    .copy-btn {
-      appearance: none;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
       border: 1px solid var(--line);
       background: var(--surface2);
       color: var(--ink);
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
     }
-    .copy-btn:hover { border-color: var(--muted); }
-    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+    .btn-action:hover {
+      transform: translateY(-2px);
+      border-color: var(--muted);
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,0.35);
+    }
+    .btn-action.primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+    }
+    [data-theme="dark"] .btn-action.primary {
+      background: #eae8e1;
+      color: #121210;
+      border-color: #eae8e1;
+    }
+    .btn-action.primary:hover { box-shadow: 0 10px 28px -10px rgba(0,0,0,0.5); }
+    .cmd-note {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .cmd-note code { font-size: 0.75rem; background: var(--surface2); padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .copy-toast {
+      font-size: 0.78rem;
+      color: var(--ok);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
 
     .stats {
       display: grid;
@@ -339,7 +356,6 @@
     }
     .day-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
-    /* Card grid: 3 cols large, 2 medium, 1 small */
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -466,7 +482,7 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-    .foot code { font-size: 0.68rem; font-family: "JetBrains Mono", monospace; background: var(--surface2); padding: 0.12rem 0.35rem; border-radius: 4px; color: var(--ink); }
+    .foot code { font-size: 0.68rem; font-family: ui-monospace, monospace; background: var(--surface2); padding: 0.12rem 0.35rem; border-radius: 4px; color: var(--ink); }
     .pub-row { margin-top: 0.5rem; }
     .pub-row ul { list-style: none; padding: 0; margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .pub-row li {
@@ -512,8 +528,8 @@
     <header>
       <div class="head-left">
         <div class="eyebrow">Fluencia · social bot</div>
-        <h1>Campaign dashboard</h1>
-        <p class="tagline">Browse approved drafts, media previews, and publish state from this repo. Use the command panel below to deploy, edit, and add channels.</p>
+        <h1>Control room</h1>
+        <p class="tagline">Browse campaigns, preview media, and use the buttons below to open GitHub, actions, and edit files. No commands to type here—just click.</p>
       </div>
       <div class="head-right">
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
@@ -563,46 +579,54 @@
     <section class="cmd-panel" aria-labelledby="cmd-title">
       <div class="cmd-head">
         <div>
-          <h2 id="cmd-title">Command panel</h2>
-          <p>Copy-paste commands for local work, deploy (GitHub), and editing the bot. Adjust paths/usernames if your clone differs.</p>
+          <h2 id="cmd-title">Buttons room</h2>
+          <p>Everything you usually do is here as buttons. Open the repo, run or check workflows, edit content, manage secrets, and copy the local project path.</p>
         </div>
       </div>
       <div class="cmd-body">
-        <div class="cmd-block">
-          <h3>Run locally</h3>
-          <div class="cmd-snippet" id="cmdLocal">cd "/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2"
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env  # fill values, set PUBLIC_BASE_URL
-python render.py --force
-python publish.py approve 2026-12
-python publish.py run --lang it --date 2026-12-03 --dry-run</div>
-          <div class="cmd-row"><button type="button" class="copy-btn" data-copy="cmdLocal">Copy local commands</button></div>
-          <p class="hint">Dashboard dev server: <code>python3 -m http.server 8765</code> then open <code>http://localhost:8765/dashboard/</code>.</p>
-        </div>
-        <div class="cmd-block">
+        <div class="cmd-group">
           <h3>Deploy &amp; GitHub</h3>
-          <div class="cmd-snippet" id="cmdDeploy">cd "/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2"
-git status
-git add -A
-git commit -m "chore: update calendar/assets"
-git push origin main</div>
-          <div class="cmd-row"><button type="button" class="copy-btn" data-copy="cmdDeploy">Copy git commands</button></div>
-          <p class="hint">Set repo secret <strong>BOT_ENV</strong> at <a href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">GitHub Secrets</a>. Actions: <a href="https://github.com/gmphub/botnet/actions" rel="noopener">workflow runs</a>.</p>
-          <h3 style="margin-top:1.25rem;">Add / edit social media (code)</h3>
-          <ul class="cmd-links">
-            <li><a href="https://github.com/gmphub/botnet/blob/main/publish.py" rel="noopener">Edit <code>publish.py</code> (add platforms in <code>instagram</code>/<code>facebook</code>/<code>tiktok</code> functions)</a></li>
-            <li><a href="https://github.com/gmphub/botnet/blob/main/.github/workflows/daily.yml" rel="noopener">Edit <code>daily.yml</code> (schedule, languages, steps)</a></li>
-            <li><a href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Edit <code>content/calendar.json</code> (posts, captions, slides)</a></li>
-            <li><a href="https://github.com/gmphub/botnet/blob/main/render.py" rel="noopener">Edit <code>render.py</code> (slide/video rendering)</a></li>
-          </ul>
+          <div class="btn-grid">
+            <a class="btn-action primary" href="https://github.com/gmphub/botnet" rel="noopener">Open repository</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/actions" rel="noopener">Open Actions</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/actions/workflows/daily.yml" rel="noopener">Daily workflow</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">Secrets (BOT_ENV)</a>
+          </div>
+          <p class="cmd-note">Use <strong>Actions</strong> to run the bot manually (“Run workflow”) after secrets and media are set.</p>
+        </div>
+        <div class="cmd-group">
+          <h3>Edit content &amp; bot</h3>
+          <div class="btn-grid">
+            <a class="btn-action" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Edit calendar</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/blob/main/publish.py" rel="noopener">Edit publish.py</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/blob/main/render.py" rel="noopener">Edit render.py</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/blob/main/.github/workflows/daily.yml" rel="noopener">Edit workflow</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/blob/main/README.md" rel="noopener">Open README</a>
+          </div>
+        </div>
+        <div class="cmd-group">
+          <h3>Media &amp; local folder</h3>
+          <div class="btn-grid">
+            <a class="btn-action" href="https://github.com/gmphub/botnet/tree/main/out" rel="noopener">Browse generated media (out)</a>
+            <a class="btn-action" href="https://github.com/gmphub/botnet/tree/main/assets" rel="noopener">Browse assets</a>
+            <button type="button" class="btn-action" id="copyPathBtn">Copy local project path</button>
+          </div>
+          <p class="cmd-note" id="pathHint">Local path: <code>/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2</code></p>
+          <div class="copy-toast" id="copyToast" aria-live="polite"></div>
+        </div>
+        <div class="cmd-group">
+          <h3>Quick links</h3>
+          <div class="btn-grid">
+            <a class="btn-action" href="https://raw.githubusercontent.com/gmphub/botnet/main/README.md" rel="noopener">Raw README</a>
+            <a class="btn-action" href="https://raw.githubusercontent.com/gmphub/botnet/main/content/calendar.json" rel="noopener">Raw calendar.json</a>
+          </div>
+          <p class="cmd-note">Use these to quickly verify files are public (raw URLs). Dashboard media previews load from <code>../out/…</code> when you run this page locally.</p>
         </div>
       </div>
     </section>
 
     <div class="notice" id="loadNotice">
-      <strong>Serve over HTTP</strong> (not <code>file://</code>): from <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code>, then open <code>http://localhost:8765/dashboard/</code>.
+      <strong>To see media previews here:</strong> from <code>fluencia-social 2</code> run a local server (e.g. <code>python3 -m http.server 8765</code>) and open <code>http://localhost:8765/dashboard/</code>. This page still works on GitHub for links, but images/videos load from your local <code>out/</code> folder.
     </div>
 
     <div class="stats" id="stats">
@@ -616,7 +640,7 @@ git push origin main</div>
     <div id="content"></div>
 
     <footer>
-      <strong>Targets:</strong> Instagram + Facebook for every post; TikTok upload attempted only when <code>format</code> is <code>reel</code> (draft flow in bot). Published flags come from <code>state/published.json</code> (<code>postId:platform</code>). Media previews load from <code>../out/…</code> on this server.
+      <strong>Targets:</strong> Instagram + Facebook for every post; TikTok only when <code>format</code> is <code>reel</code> (draft in bot). Published flags come from <code>state/published.json</code> (<code>postId:platform</code>).
     </footer>
   </div>
 
@@ -625,6 +649,7 @@ git push origin main</div>
       const THEME_KEY = 'fluencia-dashboard-theme';
       const root = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
+      const LOCAL_PATH = "/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2";
 
       function applyTheme(t) {
         root.setAttribute('data-theme', t);
@@ -639,29 +664,25 @@ git push origin main</div>
         localStorage.setItem(THEME_KEY, next);
       });
 
-      document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-          const id = btn.getAttribute('data-copy');
-          const el = document.getElementById(id);
-          if (!el) return;
-          const text = el.textContent || '';
+      const copyBtn = document.getElementById('copyPathBtn');
+      const copyToast = document.getElementById('copyToast');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async function () {
           try {
-            await navigator.clipboard.writeText(text);
-            const old = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(function () { btn.textContent = old; }, 1600);
+            await navigator.clipboard.writeText(LOCAL_PATH);
+            copyToast.textContent = 'Path copied to clipboard.';
           } catch (e) {
             const ta = document.createElement('textarea');
-            ta.value = text;
+            ta.value = LOCAL_PATH;
             document.body.appendChild(ta);
             ta.select();
-            document.execCommand('copy');
+            try { document.execCommand('copy'); copyToast.textContent = 'Path copied to clipboard.'; }
+            catch (err) { copyToast.textContent = 'Could not copy automatically.'; }
             document.body.removeChild(ta);
-            btn.textContent = 'Copied';
-            setTimeout(function () { btn.textContent = 'Copy again'; }, 1600);
           }
+          setTimeout(function () { copyToast.textContent = ''; }, 2500);
         });
-      });
+      }
 
       const elContent = document.getElementById('content');
       const elNotice = document.getElementById('loadNotice');
@@ -709,23 +730,17 @@ git push origin main</div>
         const id = p.id;
         if (p.format === 'reel') {
           const rel = 'out/' + id + '/reel.mp4';
-          return '<div class="card-media reel-media">' +
-            '<video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video>' +
-            '</div>';
+          return '<div class="card-media reel-media"><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
         }
         const rel = 'out/' + id + '/slide_1.jpg';
-        return '<div class="card-media">' +
-          '<img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" />' +
-          '<div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div>' +
-          '</div>';
+        return '<div class="card-media"><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
       }
       function slidesHtml(p) {
         if (!p.slides || !p.slides.length) return '';
         let html = '<div class="block-label">Slides</div><ol class="slides-list">';
         p.slides.forEach(function (s, i) {
           html += '<li><span class="stitle">' + esc(s.title || ('Slide ' + (i + 1))) + '</span>';
-          if (s.body) html += '<span class="sbody">' + esc(s.body) + '</span>';
-          html += '</li>';
+          if (s.body) html += '<span class="sbody">' + esc(s.body) + '</span></li>';
         });
         html += '</ol>';
         return html;
@@ -737,27 +752,16 @@ git push origin main</div>
         document.getElementById('sPt').textContent = filtered.filter(p => p.lang === 'pt').length;
         const approved = filtered.filter(p => p.approved).length;
         document.getElementById('sApproved').textContent = approved + ' / ' + filtered.length;
-
-        if (filtered.length === 0) {
-          elContent.innerHTML = '<p class="empty">No posts match these filters.</p>';
-          return;
-        }
+        if (filtered.length === 0) { elContent.innerHTML = '<p class="empty">No posts match these filters.</p>'; return; }
         const byWeek = new Map();
-        filtered.forEach(function (p) {
-          const wk = isoWeekKey(p.date);
-          if (!byWeek.has(wk)) byWeek.set(wk, []);
-          byWeek.get(wk).push(p);
-        });
+        filtered.forEach(function (p) { const wk = isoWeekKey(p.date); if (!byWeek.has(wk)) byWeek.set(wk, []); byWeek.get(wk).push(p); });
         const weekKeys = Array.from(byWeek.keys()).sort();
         let html = '';
         weekKeys.forEach(function (wk) {
           const posts = byWeek.get(wk).slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
           html += '<section class="week-block"><h3 class="week-head">' + esc(weekLabel(wk)) + '</h3>';
           const byDay = new Map();
-          posts.forEach(function (p) {
-            if (!byDay.has(p.date)) byDay.set(p.date, []);
-            byDay.get(p.date).push(p);
-          });
+          posts.forEach(function (p) { if (!byDay.has(p.date)) byDay.set(p.date, []); byDay.get(p.date).push(p); });
           Array.from(byDay.keys()).sort().forEach(function (day) {
             html += '<div class="day-group"><div class="day-label">' + esc(day) + '</div><div class="grid">';
             byDay.get(day).forEach(function (p) {
@@ -765,25 +769,14 @@ git push origin main</div>
               const pubs = publishEntriesForPost(p.id);
               const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
               const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
-              const pillHtml = ['instagram', 'facebook', 'tiktok'].map(function (name) {
-                return '<span class="pill' + (targets.includes(name) ? '' : ' off') + '">' + name + '</span>';
-              }).join('');
-              const pubHtml = pubs.length
-                ? '<ul>' + pubs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
-                : '<ul><li class="none">No publish records</li></ul>';
-              html += '<article class="card">' + mediaHtml(p) +
-                '<div class="card-body">' +
-                '<div class="card-head"><div class="badges">' +
-                '<span class="badge ' + langCls + '">' + langLabel + '</span>' +
-                '<span class="badge format">' + esc(p.format || '—') + '</span>' +
-                '<span class="badge ' + (p.approved ? 'approved' : 'draft') + '">' + (p.approved ? 'Approved' : 'Draft') + '</span>' +
-                '</div><time class="date">' + esc(p.date) + '</time></div>' +
+              const pillHtml = ['instagram','facebook','tiktok'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
+              const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
+              html += '<article class="card">' + mediaHtml(p) + '<div class="card-body">' +
+                '<div class="card-head"><div class="badges"><span class="badge ' + langCls + '">' + langLabel + '</span><span class="badge format">' + esc(p.format||'—') + '</span><span class="badge ' + (p.approved?'approved':'draft') + '">' + (p.approved?'Approved':'Draft') + '</span></div><time class="date">' + esc(p.date) + '</time></div>' +
                 '<h4 class="card-title">' + esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id) + '</h4>' +
-                '<p class="caption">' + esc(p.caption || '') + '</p>' +
-                '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' +
-                slidesHtml(p) +
-                '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag ? ' · ' + esc(p.tag) : '') + '</div>' +
-                '<div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
+                '<p class="caption">' + esc(p.caption||'') + '</p>' +
+                '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' + slidesHtml(p) +
+                '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag?' · '+esc(p.tag):'') + '</div><div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
                 '</div></article>';
             });
             html += '</div></div>';
@@ -793,53 +786,36 @@ git push origin main</div>
         elContent.innerHTML = html;
       }
       function fillWeekOptions(posts) {
-        const weeks = new Set();
-        posts.forEach(function (p) { weeks.add(isoWeekKey(p.date)); });
+        const weeks = new Set(); posts.forEach(function(p){ weeks.add(isoWeekKey(p.date)); });
         const arr = Array.from(weeks).sort();
-        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(function (w) { return '<option value="' + esc(w) + '">' + esc(weekLabel(w)) + '</option>'; }).join('');
+        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(function(w){ return '<option value="'+esc(w)+'">'+esc(weekLabel(w))+'</option>'; }).join('');
       }
-      document.querySelectorAll('.nav-tab[data-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterLang = btn.getAttribute('data-lang');
-          document.querySelectorAll('.nav-tab[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-          render();
-        });
+      document.querySelectorAll('.nav-tab[data-lang]').forEach(function(btn){
+        btn.addEventListener('click', function(){ filterLang = btn.getAttribute('data-lang'); document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); }); render(); });
       });
-      document.querySelectorAll('.nav-tab[data-social]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterSocial = btn.getAttribute('data-social');
-          document.querySelectorAll('.nav-tab[data-social]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-          render();
-        });
+      document.querySelectorAll('.nav-tab[data-social]').forEach(function(btn){
+        btn.addEventListener('click', function(){ filterSocial = btn.getAttribute('data-social'); document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); }); render(); });
       });
       fWeek.addEventListener('change', render);
       fDay.addEventListener('change', render);
-      document.getElementById('clearFilters').addEventListener('click', function () {
-        filterLang = 'all'; filterSocial = 'all'; fWeek.value = 'all'; fDay.value = '';
-        document.querySelectorAll('.nav-tab[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === 'all' ? 'true' : 'false'); });
-        document.querySelectorAll('.nav-tab[data-social]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-social') === 'all' ? 'true' : 'false'); });
+      document.getElementById('clearFilters').addEventListener('click', function(){
+        filterLang='all'; filterSocial='all'; fWeek.value='all'; fDay.value='';
+        document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')==='all'?'true':'false'); });
+        document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social')==='all'?'true':'false'); });
         render();
       });
-      async function load() {
+      async function load(){
         try {
-          const [calRes, stRes] = await Promise.all([
-            fetch('../content/calendar.json', { cache: 'no-store' }),
-            fetch('../state/published.json', { cache: 'no-store' }).catch(function () { return null; }),
-          ]);
-          if (!calRes.ok) throw new Error('calendar.json: ' + calRes.status);
-          const cal = await calRes.json();
-          stateMap = {};
-          if (stRes && stRes.ok) { try { stateMap = await stRes.json(); } catch (e) { stateMap = {}; } }
-          elNotice.style.display = 'none';
-          allPosts = (cal.posts || []).slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
-          fillWeekOptions(allPosts);
-          render();
-        } catch (err) {
-          elNotice.innerHTML = '<strong>Could not load data.</strong> ' + esc(err.message || String(err)) +
-            '<br><br>From <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765/dashboard/</code>.';
-          elNotice.style.borderStyle = 'solid';
-          elNotice.style.borderColor = 'var(--warn)';
-          elContent.innerHTML = '';
+          const [calRes, stRes] = await Promise.all([fetch('../content/calendar.json',{cache:'no-store'}), fetch('../state/published.json',{cache:'no-store'}).catch(function(){return null;})]);
+          if(!calRes.ok) throw new Error('calendar.json: '+calRes.status);
+          const cal = await calRes.json(); stateMap = {};
+          if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
+          elNotice.style.display='none';
+          allPosts = (cal.posts||[]).slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
+          fillWeekOptions(allPosts); render();
+        } catch(err){
+          elNotice.innerHTML = '<strong>Could not load data.</strong> '+esc(err.message||String(err))+'<br><br>From <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765/dashboard/</code>.';
+          elNotice.style.borderStyle='solid'; elNotice.style.borderColor='var(--warn)'; elContent.innerHTML='';
         }
       }
       load();
