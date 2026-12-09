@@ -340,9 +340,9 @@
     .card[data-open="true"] .card-details { display: flex; }
     .card-media { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: clamp(200px, 35vw, 480px); background: var(--surface2); overflow: hidden; }
     .card-expand {
-      position: absolute;
-      bottom: 0.5rem;
-      right: 0.5rem;
+      position: static;
+      margin-top: auto;
+      align-self: flex-end;
       appearance: none;
       border: 1px solid var(--line);
       background: color-mix(in srgb, var(--ink) 14%, var(--surface));
@@ -357,13 +357,28 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 3;
       box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
     .card-expand:hover { border-color: var(--muted); background: color-mix(in srgb, var(--ink) 24%, var(--surface)); }
     [data-theme="dark"] .card-expand { background: rgba(255,255,255,0.1); border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.45); }
     [data-theme="dark"] .card-expand:hover { background: rgba(255,255,255,0.18); }
     .card-expand[aria-expanded="true"] { transform: rotate(180deg); }
+    .card-approve {
+      position: static;
+      margin-top: auto;
+      appearance: none;
+      border: 1px solid color-mix(in srgb, var(--warn) 60%, transparent);
+      background: var(--warn);
+      color: #fffdf9;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(180,83,7,0.35);
+    }
+    .card-approve:hover { filter: brightness(1.1); border-color: var(--warn); }
+    [data-theme="dark"] .card-approve { background: #fbbf24; color: #121210; border-color: rgba(251,191,36,0.5); box-shadow: 0 2px 8px rgba(251,191,36,0.35); }
     .day-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -884,10 +899,10 @@
         const id = p.id;
         if (p.format === 'reel') {
           const rel = 'out/' + id + '/reel.mp4';
-          return '<div class="card-media reel-media"><button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
+          return '<div class="card-media reel-media"><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
         }
         const rel = 'out/' + id + '/slide_1.jpg';
-        return '<div class="card-media"><button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
+        return '<div class="card-media"><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
       }
       function slidesHtml(p) {
         if (!p.slides || !p.slides.length) return '';
@@ -920,7 +935,6 @@
             const safe = String(day).replace(/[^a-zA-Z0-9_-]/g, '_');
             html += '<div class="day-group" data-open="false"><button type="button" class="day-toggle" aria-expanded="false" aria-controls="day-' + safe + '">' +
               '<span>' + esc(day) + '</span><span class="chev" aria-hidden="true">▸</span></button>' +
-              '<button type="button" class="day-launch" data-day="' + esc(day) + '">Approve</button>' +
               '<div class="grid" id="day-' + safe + '">';
             byDay.get(day).forEach(function (p) {
               const targets = postTargets(p);
@@ -937,6 +951,8 @@
                 '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' + slidesHtml(p) +
                 '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag?' · '+esc(p.tag):'') + '</div><div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
                 '</div>' +
+                '<button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button>' +
+                '<button type="button" class="card-approve" data-post="' + esc(String(p.id).replace(/[^a-zA-Z0-9_-]/g, '_')) + '" data-date="' + esc(p.date) + '" title="Approve publishing">Approve</button>' +
                 '</div></article>';
             });
             html += '</div></div>';
@@ -975,7 +991,6 @@
         dayBtn.querySelector('.chev').textContent = open ? '▾' : '▸';
       });
       elContent.addEventListener('click', function(e){
-        if(e.target.closest('.day-launch')) return;
         var expand = e.target.closest('.card-expand');
         if(!expand) return;
         var card = expand.closest('.card');
@@ -986,9 +1001,9 @@
         expand.textContent = open ? '▾' : '▴';
       });
       elContent.addEventListener('click', function(e){
-        var launch = e.target.closest('.day-launch');
-        if(!launch) return;
-        var day = launch.getAttribute('data-day');
+        var approve = e.target.closest('.card-approve');
+        if(!approve) return;
+        var day = approve.getAttribute('data-date');
         var scopeSel = document.getElementById('runScope');
         var dateIn = document.getElementById('runDate');
         if(scopeSel) scopeSel.value = 'day';
