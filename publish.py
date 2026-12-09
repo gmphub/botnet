@@ -22,6 +22,14 @@ def req(method, url, **kw):
     return r.json() if r.text else {}
 
 def env(name, lang): return os.environ[f"{name}_{lang.upper()}"]
+REQUIRED_IT = ["IG_USER_ID","IG_TOKEN","FB_PAGE_ID","FB_PAGE_TOKEN","TIKTOK_KEY","TIKTOK_SECRET","TIKTOK_REFRESH"]
+REQUIRED_PT = ["IG_USER_ID","IG_TOKEN","FB_PAGE_ID","FB_PAGE_TOKEN"]
+def check_env(lang):
+    required = REQUIRED_IT if lang == "it" else REQUIRED_PT
+    missing = [f"{name}_{lang.upper()}" for name in required if not os.environ.get(f"{name}_{lang.upper()}")]
+    if missing:
+        raise SystemExit("Missing env vars for " + lang + ": " + ", ".join(missing) +
+            "\nFill them in .env (local) or GitHub BOT_ENV secret, then re-run.")
 def text(p): return p["caption"] + "\n\n" + " ".join(p["hashtags"])
 def media(p):
     base = os.environ["PUBLIC_BASE_URL"].rstrip("/")
@@ -75,8 +83,10 @@ def main():
             if p["date"].startswith(sys.argv[2]): p["approved"] = True; n += 1
         json.dump(cal, open(CAL, "w", encoding="utf-8"), ensure_ascii=False, indent=2); print(f"approved {n} posts"); return
     if cmd != "run": sys.exit(__doc__)
+    load_env()
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     lang, day, dry = arg("--lang"), arg("--date", datetime.date.today().isoformat()), "--dry-run" in sys.argv
+    check_env(lang)
     os.makedirs("state", exist_ok=True)
     done = json.load(open(STATE)) if os.path.exists(STATE) else {}
     failed = False
