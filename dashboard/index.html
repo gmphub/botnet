@@ -341,7 +341,7 @@
     .card-media { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: clamp(200px, 35vw, 480px); background: var(--surface2); overflow: hidden; }
     .card-expand {
       position: absolute;
-      top: 0.5rem;
+      bottom: 0.5rem;
       right: 0.5rem;
       appearance: none;
       border: 1px solid var(--line);
@@ -920,7 +920,7 @@
             const safe = String(day).replace(/[^a-zA-Z0-9_-]/g, '_');
             html += '<div class="day-group" data-open="false"><button type="button" class="day-toggle" aria-expanded="false" aria-controls="day-' + safe + '">' +
               '<span>' + esc(day) + '</span><span class="chev" aria-hidden="true">▸</span></button>' +
-              '<button type="button" class="day-launch" data-day="' + esc(day) + '">Launch</button>' +
+              '<button type="button" class="day-launch" data-day="' + esc(day) + '">Approve</button>' +
               '<div class="grid" id="day-' + safe + '">';
             byDay.get(day).forEach(function (p) {
               const targets = postTargets(p);
