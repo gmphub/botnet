@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,6 +11,7 @@
     :root {
       --bg: #f4f3ef;
       --surface: #fffdf9;
+      --surface2: #f0efea;
       --ink: #1a1916;
       --muted: #5c5a54;
       --line: #e5e3dc;
@@ -19,6 +20,23 @@
       --ok: #15803d;
       --warn: #b45309;
       --pending: #78716c;
+      --btn-bg: #ebeae5;
+      --btn-ink: #1a1916;
+    }
+    [data-theme="dark"] {
+      --bg: #141311;
+      --surface: #1c1b18;
+      --surface2: #252420;
+      --ink: #eae8e1;
+      --muted: #a8a69c;
+      --line: #333129;
+      --it: #60a5fa;
+      --pt: #5eead4;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --pending: #a8a29e;
+      --btn-bg: #2c2b26;
+      --btn-ink: #eae8e1;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,22 +44,25 @@
       font-family: "DM Sans", "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(ellipse 120% 80% at 100% -20%, rgba(29, 78, 216, 0.08), transparent 50%),
-        radial-gradient(ellipse 90% 60% at 0% 100%, rgba(15, 118, 110, 0.06), transparent 45%),
+        radial-gradient(ellipse 120% 80% at 100% -20%, rgba(29, 78, 216, 0.12), transparent 50%),
+        radial-gradient(ellipse 90% 60% at 0% 100%, rgba(15, 118, 110, 0.1), transparent 45%),
         var(--bg);
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
     header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2.25rem;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
     }
+    .head-left { flex: 1 1 280px; min-width: 0; }
+    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; justify-content: flex-end; }
     .eyebrow {
       font-size: 0.72rem;
       letter-spacing: 0.14em;
@@ -53,184 +74,333 @@
     h1 {
       font-family: "Fraunces", Georgia, serif;
       font-weight: 700;
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-size: clamp(2rem, 4vw, 3.1rem);
       line-height: 1.1;
       margin: 0;
       letter-spacing: -0.02em;
     }
-    .tagline { color: var(--muted); max-width: 36rem; margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.5; }
-    .meta { text-align: right; font-size: 0.8rem; color: var(--muted); }
+    .tagline { color: var(--muted); max-width: 42rem; margin: 0.65rem 0 0; font-size: 0.98rem; line-height: 1.55; }
+    .meta { text-align: right; font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
     .meta a { color: var(--it); text-decoration: none; }
     .meta a:hover { text-decoration: underline; }
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .theme-btn:hover { border-color: var(--muted); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: flex-end;
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 1.75rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 140px; }
+    .field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .field select, .field input[type="date"] {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      min-width: 10rem;
+    }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 1rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
     .stat {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 1.1rem 1.25rem;
-      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+      padding: 1rem 1.15rem;
     }
-    .stat .label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .stat .value { font-family: "Fraunces", serif; font-size: 2rem; font-weight: 700; margin-top: 0.35rem; letter-spacing: -0.03em; }
+    .stat .label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .stat .value { font-family: "Fraunces", serif; font-size: 1.85rem; font-weight: 700; margin-top: 0.3rem; letter-spacing: -0.03em; }
     .stat.it .value { color: var(--it); }
     .stat.pt .value { color: var(--pt); }
     .section-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 600;
       margin: 0 0 1rem;
     }
+    .week-block { margin-bottom: 2.5rem; }
+    .week-head {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--line);
+      letter-spacing: -0.02em;
+    }
+    .day-group { margin-bottom: 1.5rem; }
+    .day-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 1.25rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.35rem 1.4rem 1.25rem;
+      padding: 1.3rem 1.35rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 0.75rem;
     }
-    .card:hover { border-color: #c9c6bc; box-shadow: 0 12px 40px -24px rgba(0,0,0,0.25); }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .card:hover { border-color: var(--muted); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
     .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .badge {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.25rem 0.5rem;
+      padding: 0.22rem 0.45rem;
       border-radius: 6px;
       border: 1px solid transparent;
     }
-    .badge.lang-it { background: rgba(29,78,216,0.1); color: var(--it); border-color: rgba(29,78,216,0.25); }
-    .badge.lang-pt { background: rgba(15,118,110,0.1); color: var(--pt); border-color: rgba(15,118,110,0.25); }
-    .badge.format { background: #f0efeb; color: var(--muted); border-color: var(--line); }
-    .badge.approved { background: rgba(21,128,61,0.1); color: var(--ok); border-color: rgba(21,128,61,0.35); }
-    .badge.draft { background: rgba(180,83,7,0.08); color: var(--warn); border-color: rgba(180,83,7,0.35); }
-    .date { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.95rem; color: var(--ink); white-space: nowrap; }
-    .title {
+    .badge.lang-it { background: rgba(29,78,216,0.12); color: var(--it); border-color: rgba(29,78,216,0.35); }
+    [data-theme="dark"] .badge.lang-it { background: rgba(96,165,250,0.15); }
+    .badge.lang-pt { background: rgba(15,118,110,0.12); color: var(--pt); border-color: rgba(15,118,110,0.35); }
+    [data-theme="dark"] .badge.lang-pt { background: rgba(94,234,212,0.12); }
+    .badge.format { background: var(--surface2); color: var(--muted); border-color: var(--line); }
+    .badge.approved { background: rgba(21,128,61,0.12); color: var(--ok); border-color: rgba(21,128,61,0.4); }
+    .badge.draft { background: rgba(180,83,7,0.1); color: var(--warn); border-color: rgba(180,83,7,0.4); }
+    .date { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .card-title {
       font-family: "Fraunces", serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 600;
       line-height: 1.35;
       margin: 0;
-      letter-spacing: -0.01em;
     }
     .caption {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       line-height: 1.55;
       color: var(--muted);
       margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
       white-space: pre-line;
     }
+    .block-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0.5rem 0 0.35rem;
+    }
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .pill {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+    }
+    .pill.off { opacity: 0.55; text-decoration: line-through; text-decoration-color: var(--muted); }
+    .media-link a { color: var(--it); font-size: 0.82rem; word-break: break-all; }
+    .slides-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .slides-list li { margin-bottom: 0.6rem; }
+    .slides-list li:last-child { margin-bottom: 0; }
+    .slides-list .stitle { font-weight: 600; display: block; }
+    .slides-list .sbody { color: var(--muted); display: block; margin-top: 0.15rem; white-space: pre-line; }
     .foot {
       margin-top: auto;
       padding-top: 0.75rem;
       border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
-    .foot code { font-size: 0.7rem; background: #ebeae6; padding: 0.15rem 0.4rem; border-radius: 4px; }
-    .publish-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .publish-list li {
-      font-size: 0.68rem;
-      padding: 0.2rem 0.45rem;
+    .foot code { font-size: 0.68rem; background: var(--surface2); padding: 0.12rem 0.35rem; border-radius: 4px; color: var(--ink); }
+    .pub-row { margin-top: 0.5rem; }
+    .pub-row ul { list-style: none; padding: 0; margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pub-row li {
+      font-size: 0.65rem;
+      padding: 0.18rem 0.4rem;
       border-radius: 4px;
-      background: #f0fdf4;
+      background: rgba(21,128,61,0.12);
       color: var(--ok);
-      border: 1px solid #bbf7d0;
+      border: 1px solid rgba(21,128,61,0.35);
     }
-    .publish-list li.none { background: #f5f5f4; color: var(--pending); border-color: var(--line); }
+    .pub-row li.none { background: var(--surface2); color: var(--pending); border-color: var(--line); }
     .notice {
       background: var(--surface);
       border: 1px dashed var(--line);
       border-radius: 12px;
-      padding: 1.25rem 1.5rem;
+      padding: 1.1rem 1.35rem;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.6;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
     .notice strong { color: var(--ink); }
-    .notice code { font-size: 0.82em; background: #ebeae6; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .notice code { font-size: 0.8em; background: var(--surface2); padding: 0.1rem 0.35rem; border-radius: 4px; color: var(--ink); }
+    .empty { color: var(--muted); font-size: 0.95rem; padding: 2rem 0; }
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--line);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 2rem;
-      justify-content: space-between;
+      line-height: 1.6;
     }
     footer a { color: var(--ink); }
-    @media (max-width: 600px) {
-      .meta { text-align: left; }
+    @media (max-width: 640px) {
+      .meta { text-align: left; width: 100%; }
+      .head-right { width: 100%; justify-content: flex-start; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <div class="eyebrow">Social automation · local view</div>
+      <div class="head-left">
+        <div class="eyebrow">Social automation · local dashboard</div>
         <h1>Fluencia Bot</h1>
-        <p class="tagline">Editorial calendar, approval state, and publish log loaded from this repo’s <code>content/calendar.json</code> and <code>state/published.json</code>. Runs are executed by GitHub Actions; this page is a read-only dashboard.</p>
+        <p class="tagline">Campaign calendar from <code>content/calendar.json</code>, publish log from <code>state/published.json</code>. Filter by language, week, day, and social platform (targets). Run via a local server to load JSON.</p>
       </div>
-      <div class="meta">
-        <div>Repo</div>
-        <div><a href="https://github.com/gmphub/botnet" rel="noopener">gmphub/botnet</a></div>
-        <div style="margin-top:0.5rem;">Actions</div>
-        <div><a href="https://github.com/gmphub/botnet/actions" rel="noopener">View runs</a></div>
+      <div class="head-right">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙 Dark</button>
+        <div class="meta">
+          <div><a href="https://github.com/gmphub/botnet" rel="noopener">gmphub/botnet</a> · <a href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions</a></div>
+        </div>
       </div>
     </header>
 
     <div class="notice" id="loadNotice">
-      <strong>How to load data (static file).</strong> Open this file via a local web server so the browser can fetch JSON (opening <code>file://</code> often blocks fetch). From the repo root run: <code>python3 -m http.server 8765</code> then go to <code>http://localhost:8765/dashboard/</code>. Or serve the whole <code>fluencia-social 2</code> folder and open <code>/dashboard/</code>.
+      <strong>Serve over HTTP</strong> (not <code>file://</code>): from <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code>, open <code>http://localhost:8765/dashboard/</code>.
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label for="fLang">Language</label>
+        <select id="fLang">
+          <option value="all">All</option>
+          <option value="it">Italian (IT)</option>
+          <option value="pt">Portuguese (PT)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fSocial">Social (target)</label>
+        <select id="fSocial">
+          <option value="all">All targets</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="tiktok">TikTok (reels / draft)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fWeek">Week</label>
+        <select id="fWeek">
+          <option value="all">All weeks</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fDay">Day</label>
+        <input type="date" id="fDay" />
+      </div>
+      <div class="field" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button type="button" class="theme-btn" id="clearFilters" style="border-radius:8px;">Clear filters</button>
+      </div>
     </div>
 
     <div class="stats" id="stats">
-      <div class="stat"><div class="label">Posts loaded</div><div class="value" id="sTotal">—</div></div>
+      <div class="stat"><div class="label">Shown</div><div class="value" id="sTotal">—</div></div>
       <div class="stat it"><div class="label">Italian (IT)</div><div class="value" id="sIt">—</div></div>
       <div class="stat pt"><div class="label">Portuguese (PT)</div><div class="value" id="sPt">—</div></div>
       <div class="stat"><div class="label">Approved</div><div class="value" id="sApproved">—</div></div>
     </div>
 
-    <h2 class="section-title">Scheduled posts</h2>
-    <div class="grid" id="grid"></div>
+    <p class="section-title">Campaigns by week</p>
+    <div id="content"></div>
 
     <footer>
-      <span>Timezone hints: IT ~09:30 Europe/Rome (CET), PT ~12:00 America/São Paulo (BRT). Set in <code>.github/workflows/daily.yml</code>.</span>
-      <span>Media URLs use <code>PUBLIC_BASE_URL</code> from <code>BOT_ENV</code> in Actions.</span>
+      <div><strong>Social targets (from bot):</strong> Instagram + Facebook on every post; TikTok upload is attempted only for <code>format: reel</code> (else skipped in publish). “Published” entries come from <code>state/published.json</code> keys like <code>id:platform</code>.</div>
+      <div style="margin-top:0.5rem;">Media paths assume <code>PUBLIC_BASE_URL</code> + <code>/out/&lt;id&gt;/…</code> in production; locally browse files under <code>out/</code> in the repo.</div>
     </footer>
   </div>
 
   <script>
     (function () {
-      const grid = document.getElementById('grid');
-      const notice = document.getElementById('loadNotice');
+      const THEME_KEY = 'fluencia-dashboard-theme';
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+        themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+      else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      themeBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      const elContent = document.getElementById('content');
+      const elNotice = document.getElementById('loadNotice');
+      const fLang = document.getElementById('fLang');
+      const fSocial = document.getElementById('fSocial');
+      const fWeek = document.getElementById('fWeek');
+      const fDay = document.getElementById('fDay');
+
+      let allPosts = [];
+      let stateMap = {};
 
       function esc(s) {
         const d = document.createElement('div');
@@ -238,10 +408,140 @@
         return d.innerHTML;
       }
 
-      function publishEntriesForPost(postId, state) {
-        const keys = Object.keys(state || {});
-        const hits = keys.filter(k => k.startsWith(postId + ':'));
-        return hits.map(k => k.split(':').slice(1).join(':'));
+      function isoWeekKey(dateStr) {
+        const d = new Date(dateStr + 'T12:00:00Z');
+        if (isNaN(d.getTime())) return 'unknown';
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return d.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+      }
+
+      function weekLabel(key) {
+        if (key === 'unknown') return 'Unknown week';
+        return 'Week ' + key.replace(/^\d{4}-W/, '') + ' (' + key.slice(0, 4) + ')';
+      }
+
+      function postTargets(p) {
+        const t = ['instagram', 'facebook'];
+        if (p.format === 'reel') t.push('tiktok');
+        return t;
+      }
+
+      function matchesFilters(p) {
+        if (fLang.value !== 'all' && p.lang !== fLang.value) return false;
+        if (fDay.value && p.date !== fDay.value) return false;
+        if (fWeek.value !== 'all' && isoWeekKey(p.date) !== fWeek.value) return false;
+        if (fSocial.value !== 'all') {
+          const targets = postTargets(p);
+          if (!targets.includes(fSocial.value)) return false;
+        }
+        return true;
+      }
+
+      function publishEntriesForPost(postId) {
+        return Object.keys(stateMap).filter(k => k.startsWith(postId + ':')).map(k => k.split(':').slice(1).join(':'));
+      }
+
+      function mediaBlock(p) {
+        const id = p.id;
+        if (p.format === 'reel') {
+          const rel = 'out/' + id + '/reel.mp4';
+          return '<div class="block-label">Video</div><div class="media-link"><a href="../' + esc(rel) + '">' + esc(rel) + '</a> (open via local server)</div>';
+        }
+        const n = Array.isArray(p.slides) ? p.slides.length : 0;
+        let html = '<div class="block-label">Slides (' + n + ')</div>';
+        html += '<ol class="slides-list">';
+        for (let i = 0; i < (p.slides || []).length; i++) {
+          const s = p.slides[i] || {};
+          html += '<li><span class="stitle">' + esc(s.title || ('Slide ' + (i + 1))) + '</span>';
+          if (s.body) html += '<span class="sbody">' + esc(s.body) + '</span>';
+          html += '</li>';
+        }
+        html += '</ol>';
+        return html;
+      }
+
+      function render() {
+        const filtered = allPosts.filter(matchesFilters);
+        const it = filtered.filter(p => p.lang === 'it').length;
+        const pt = filtered.filter(p => p.lang === 'pt').length;
+        const approved = filtered.filter(p => p.approved).length;
+        document.getElementById('sTotal').textContent = filtered.length;
+        document.getElementById('sIt').textContent = it;
+        document.getElementById('sPt').textContent = pt;
+        document.getElementById('sApproved').textContent = approved + ' / ' + filtered.length;
+
+        if (filtered.length === 0) {
+          elContent.innerHTML = '<p class="empty">No posts match the current filters.</p>';
+          return;
+        }
+
+        const byWeek = new Map();
+        filtered.forEach(p => {
+          const wk = isoWeekKey(p.date);
+          if (!byWeek.has(wk)) byWeek.set(wk, []);
+          byWeek.get(wk).push(p);
+        });
+        const weekKeys = Array.from(byWeek.keys()).sort();
+
+        let html = '';
+        weekKeys.forEach(wk => {
+          const posts = byWeek.get(wk).slice().sort((a, b) => a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang));
+          html += '<section class="week-block"><h3 class="week-head">' + esc(weekLabel(wk)) + '</h3>';
+          const byDay = new Map();
+          posts.forEach(p => {
+            if (!byDay.has(p.date)) byDay.set(p.date, []);
+            byDay.get(p.date).push(p);
+          });
+          Array.from(byDay.keys()).sort().forEach(day => {
+            html += '<div class="day-group"><div class="day-label">' + esc(day) + '</div><div class="grid">';
+            byDay.get(day).forEach(p => {
+              const targets = postTargets(p);
+              const pubs = publishEntriesForPost(p.id);
+              const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
+              const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
+              const pillHtml = ['instagram', 'facebook', 'tiktok'].map(name => {
+                const on = targets.includes(name);
+                return '<span class="pill' + (on ? '' : ' off') + '">' + name + '</span>';
+              }).join('');
+              const pubHtml = pubs.length
+                ? '<ul>' + pubs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+                : '<ul><li class="none">No publish records</li></ul>';
+              html += `
+                <article class="card">
+                  <div class="card-head">
+                    <div class="badges">
+                      <span class="badge ${langCls}">${langLabel}</span>
+                      <span class="badge format">${esc(p.format || '—')}</span>
+                      <span class="badge ${p.approved ? 'approved' : 'draft'}">${p.approved ? 'Approved' : 'Draft'}</span>
+                    </div>
+                    <time class="date" datetime="${esc(p.date)}">${esc(p.date)}</time>
+                  </div>
+                  <h4 class="card-title">${esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id)}</h4>
+                  <p class="caption">${esc(p.caption || '')}</p>
+                  <div><div class="block-label">Platforms (targets)</div><div class="platforms">${pillHtml}</div></div>
+                  ${mediaBlock(p)}
+                  <div class="foot">
+                    <div><code>${esc(p.id)}</code>${p.tag ? ' · ' + esc(p.tag) : ''}</div>
+                    <div class="pub-row"><div class="block-label" style="margin-top:0.6rem;">Published (state)</div>${pubHtml}</div>
+                  </div>
+                </article>
+              `;
+            });
+            html += '</div></div>';
+          });
+          html += '</section>';
+        });
+        elContent.innerHTML = html;
+      }
+
+      function fillWeekOptions(posts) {
+        const weeks = new Set();
+        posts.forEach(p => weeks.add(isoWeekKey(p.date)));
+        const arr = Array.from(weeks).sort();
+        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(w => '<option value="' + esc(w) + '">' + esc(weekLabel(w)) + '</option>').join('');
       }
 
       async function load() {
@@ -250,65 +550,34 @@
             fetch('../content/calendar.json', { cache: 'no-store' }),
             fetch('../state/published.json', { cache: 'no-store' }).catch(() => null),
           ]);
-          if (!calRes.ok) throw new Error('calendar.json fetch failed: ' + calRes.status);
+          if (!calRes.ok) throw new Error('calendar.json: ' + calRes.status);
           const cal = await calRes.json();
-          let state = {};
+          stateMap = {};
           if (stRes && stRes.ok) {
-            try { state = await stRes.json(); } catch (e) { state = {}; }
+            try { stateMap = await stRes.json(); } catch (e) { stateMap = {}; }
           }
-
-          notice.style.display = 'none';
-          const posts = (cal.posts || []).slice().sort((a, b) => {
-            if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
-            return String(a.lang).localeCompare(String(b.lang));
-          });
-
-          const it = posts.filter(p => p.lang === 'it').length;
-          const pt = posts.filter(p => p.lang === 'pt').length;
-          const approved = posts.filter(p => p.approved).length;
-
-          document.getElementById('sTotal').textContent = posts.length;
-          document.getElementById('sIt').textContent = it;
-          document.getElementById('sPt').textContent = pt;
-          document.getElementById('sApproved').textContent = approved + ' / ' + posts.length;
-
-          grid.innerHTML = posts.map(p => {
-            const pubs = publishEntriesForPost(p.id, state);
-            const pubHtml = pubs.length
-              ? '<ul class="publish-list">' + pubs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
-              : '<span class="publish-list"><span class="none" style="font-size:0.68rem;padding:0.2rem 0.45rem;border-radius:4px;border:1px solid var(--line);color:var(--pending);">No publish records yet</span></span>';
-            const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
-            const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
-            return `
-              <article class="card">
-                <div class="card-head">
-                  <div class="badges">
-                    <span class="badge ${langCls}">${langLabel}</span>
-                    <span class="badge format">${esc(p.format || '—')}</span>
-                    <span class="badge ${p.approved ? 'approved' : 'draft'}">${p.approved ? 'Approved' : 'Draft'}</span>
-                  </div>
-                  <time class="date" datetime="${esc(p.date)}">${esc(p.date)}</time>
-                </div>
-                <h3 class="title">${esc(p.slides && p.slides[0] && p.slides[0].title ? p.slides[0].title : p.id)}</h3>
-                <p class="caption">${esc(p.caption || '')}</p>
-                <div class="foot">
-                  <span><code>${esc(p.id)}</code></span>
-                  <div>${pubHtml}</div>
-                </div>
-              </article>
-            `;
-          }).join('');
+          elNotice.style.display = 'none';
+          allPosts = (cal.posts || []).slice().sort((a, b) => a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang));
+          fillWeekOptions(allPosts);
+          render();
         } catch (err) {
-          notice.innerHTML = '<strong>Could not load data.</strong> ' + esc(err.message || String(err)) +
-            '<br><br>Run a local server from the <code>fluencia-social 2</code> folder, e.g. <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765/dashboard/</code>.';
-          notice.style.borderStyle = 'solid';
-          notice.style.borderColor = '#fca5a5';
-          document.getElementById('sTotal').textContent = '—';
-          document.getElementById('sIt').textContent = '—';
-          document.getElementById('sPt').textContent = '—';
-          document.getElementById('sApproved').textContent = '—';
+          elNotice.innerHTML = '<strong>Could not load data.</strong> ' + esc(err.message || String(err)) +
+            '<br><br>From <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765/dashboard/</code>.';
+          elNotice.style.borderStyle = 'solid';
+          elNotice.style.borderColor = 'var(--warn)';
+          elContent.innerHTML = '';
         }
       }
+
+      [fLang, fSocial, fWeek, fDay].forEach(el => el.addEventListener('change', render));
+      document.getElementById('clearFilters').addEventListener('click', function () {
+        fLang.value = 'all';
+        fSocial.value = 'all';
+        fWeek.value = 'all';
+        fDay.value = '';
+        render();
+      });
+
       load();
     })();
   </script>
