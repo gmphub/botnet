@@ -1,3 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluencia Bot Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #fffdf9;
+      --surface2: #f0efea;
+      --ink: #1a1916;
+      --muted: #5c5a54;
+      --line: #e5e3dc;
+      --it: #1d4ed8;
+      --pt: #0f766e;
+      --ok: #15803d;
+      --warn: #b45309;
+      --pending: #78716c;
+      --btn-bg: #ebeae5;
+      --btn-ink: #1a1916;
+      --nav-bg: rgba(252,251,248,0.88);
+      --accent: #2d2c28;
+      --btn-primary-bg: #1a1916;
+      --btn-primary-ink: #f4f3ef;
+    }
+    [data-theme="dark"] {
+      --bg: #121210;
+      --surface: #1a1916;
+      --surface2: #242320;
+      --ink: #eae8e1;
+      --muted: #a8a69c;
+      --line: #333129;
+      --it: #7dd3fc;
+      --pt: #5eead4;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --pending: #a8a29e;
+      --btn-bg: #2c2b26;
+      --btn-ink: #eae8e1;
+      --nav-bg: rgba(18,18,16,0.92);
+      --accent: #f5f4ef;
+      --btn-primary-bg: #eae8e1;
+      --btn-primary-ink: #121210;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 100% 70% at 100% -10%, rgba(29, 78, 216, 0.08), transparent 45%),
+        radial-gradient(ellipse 80% 50% at 0% 100%, rgba(15, 118, 110, 0.06), transparent 40%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    @media (min-width: 640px) { .shell { padding: 2rem 2rem 5rem; } }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .head-left { flex: 1 1 280px; }
+    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+    .tagline {
+      color: var(--muted);
+      max-width: 42rem;
+      margin: 0.65rem 0 0;
+      font-size: 0.98rem;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); line-height: 1.6; text-align: right; }
+    .meta a { color: var(--it); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .theme-btn:hover { border-color: var(--muted); }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      margin: 0 -1.25rem 2rem;
+      padding: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 24px -8px rgba(0,0,0,0.08);
+    }
+    @media (min-width: 640px) { .navbar { margin-left: -2rem; margin-right: -2rem; } }
+    .navbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 1.5rem 2.5rem;
+    }
+    @media (min-width: 640px) { .navbar-inner { padding: 1.25rem 2rem 1.35rem; } }
+    .nav-block { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .nav-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-title::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.6;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .nav-tab:hover { border-color: var(--muted); transform: translateY(-1px); }
+    .nav-tab[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px -4px rgba(0,0,0,0.25);
+    }
+    [data-theme="dark"] .nav-tab[aria-pressed="true"] {
+      background: var(--surface2);
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+    .nav-field select, .nav-field input[type="date"] {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 12rem;
+    }
+    .nav-clear {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      align-self: flex-end;
+    }
+    .nav-clear:hover { color: var(--ink); }
+
+    /* One action strip */
+    .action-strip {
+      margin: 0 -1.25rem 1.5rem;
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface2);
+    }
+    @media (min-width: 640px) { .action-strip { margin-left: -2rem; margin-right: -2rem; padding-left: 2rem; padding-right: 2rem; } }
+    .action-strip-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.65rem;
+    }
+    .strip-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .strip-btn:hover { border-color: var(--muted); transform: translateY(-1px); }
+    .strip-btn.primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+    }
+    [data-theme="dark"] .strip-btn.primary {
+      background: #eae8e1;
+      color: #121210;
+      border-color: #eae8e1;
+    }
+    .strip-toast {
+      font-size: 0.78rem;
+      color: var(--ok);
+      font-weight: 600;
+      padding-left: 0.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+    .stat .label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat .value { font-family: "Fraunces", serif; font-size: 2rem; font-weight: 700; margin-top: 0.35rem; letter-spacing: -0.04em; }
+    .stat.it .value { color: var(--it); }
+    .stat.pt .value { color: var(--pt); }
+
+    .section-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 1.25rem;
+    }
+    .week-block { margin-bottom: 3rem; }
+    .week-head {
+      font-family: "Fraunces", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+      letter-spacing: -0.03em;
+    }
+    .day-group { margin-bottom: 2rem; }
+    .day-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .day-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--muted);
+      box-shadow: 0 20px 50px -30px rgba(0,0,0,0.35);
+    }
+    .card-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface2);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-media.reel-media { aspect-ratio: 9 / 16; max-height: min(480px, 70vh); }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #0c0c0c;
+    }
+    .card-media .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .card-media .media-fallback a { color: var(--it); font-size: 0.75rem; word-break: break-all; }
+    .card-body { padding: 1.25rem 1.35rem 1.35rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .badge.lang-it { background: rgba(29,78,216,0.1); color: var(--it); border-color: rgba(29,78,216,0.3); }
+    [data-theme="dark"] .badge.lang-it { background: rgba(125,211,252,0.12); }
+    .badge.lang-pt { background: rgba(15,118,110,0.1); color: var(--pt); border-color: rgba(15,118,110,0.3); }
+    [data-theme="dark"] .badge.lang-pt { background: rgba(94,234,212,0.12); }
+    .badge.format { background: var(--surface2); color: var(--muted); border-color: var(--line); }
+    .badge.approved { background: rgba(21,128,61,0.1); color: var(--ok); border-color: rgba(21,128,61,0.35); }
+    .badge.draft { background: rgba(180,83,7,0.1); color: var(--warn); border-color: rgba(180,83,7,0.35); }
+    .date { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.82rem; color: var(--muted); }
+    .card-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .caption {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+      white-space: pre-line;
+    }
+    .block-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0.5rem 0 0.35rem;
+    }
+    .platforms { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+    }
+    .pill.off { opacity: 0.45; text-decoration: line-through; text-decoration-color: var(--muted); }
+    .slides-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .slides-list li { margin-bottom: 0.5rem; }
+    .slides-list .stitle { font-weight: 600; display: block; }
+    .slides-list .sbody { color: var(--muted); display: block; margin-top: 0.1rem; white-space: pre-line; }
+    .foot {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .foot code { font-size: 0.68rem; font-family: ui-monospace, monospace; background: var(--surface2); padding: 0.12rem 0.35rem; border-radius: 4px; color: var(--ink); }
+    .pub-row { margin-top: 0.5rem; }
+    .pub-row ul { list-style: none; padding: 0; margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pub-row li {
+      font-size: 0.62rem;
+      padding: 0.18rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(21,128,61,0.1);
+      color: var(--ok);
+      border: 1px solid rgba(21,128,61,0.3);
+    }
+    .pub-row li.none { background: var(--surface2); color: var(--pending); border-color: var(--line); }
+
+    .empty { color: var(--muted); font-size: 1rem; padding: 3rem 0; text-align: center; }
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer a { color: var(--ink); }
+    @media (max-width: 640px) {
+      .meta { text-align: left; width: 100%; }
+      .head-right { width: 100%; }
+      .navbar { margin-left: -1.25rem; margin-right: -1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="head-left">
+        <div class="eyebrow">Fluencia · social bot</div>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="head-right">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+        <div class="meta">
+          <div><a href="https://github.com/gmphub/botnet" rel="noopener">gmphub/botnet</a></div>
+          <div><a href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions</a></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="action-strip" aria-label="Actions">
+    <div class="action-strip-inner">
+      <a class="strip-btn primary" href="https://github.com/gmphub/botnet/actions/workflows/daily.yml" rel="noopener">Run / Workflow</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Edit calendar</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">Secrets</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/publish.py" rel="noopener">publish.py</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/render.py" rel="noopener">render.py</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/tree/main/out" rel="noopener">Media out</a>
+      <a class="strip-btn" href="https://github.com/gmphub/botnet/tree/main/assets" rel="noopener">Assets</a>
+      <button type="button" class="strip-btn" id="copyPathBtn">Copy path</button>
+      <span class="strip-toast" id="copyToast" aria-live="polite"></span>
+    </div>
+  </div>
 
   <nav class="navbar" aria-label="Filters">
     <div class="navbar-inner">
@@ -34,89 +536,21 @@
   </nav>
 
   <div class="shell">
+
     <div class="stats" id="stats">
       <div class="stat"><div class="label">Shown</div><div class="value" id="sTotal">—</div></div>
       <div class="stat it"><div class="label">Italian</div><div class="value" id="sIt">—</div></div>
       <div class="stat pt"><div class="label">Portuguese</div><div class="value" id="sPt">—</div></div>
       <div class="stat"><div class="label">Approved</div><div class="value" id="sApproved">—</div></div>
     </div>
+
     <p class="section-title">Campaigns by week</p>
     <div id="content"></div>
+
     <footer>
       <strong>Targets:</strong> Instagram + Facebook for every post; TikTok only when <code>format</code> is <code>reel</code> (draft in bot). Published flags come from <code>state/published.json</code> (<code>postId:platform</code>).
     </footer>
   </div>
-
-  <dialog class="dash-modal" id="runModal" aria-labelledby="runModalTitle">
-    <div class="modal-head">
-      <h2 id="runModalTitle">Publish plan</h2>
-      <button type="button" class="modal-close" aria-label="Close" data-close-modal>&times;</button>
-    </div>
-    <div class="modal-body">
-      <p class="hint">Set what the bot should publish. Saved on this device only (local draft). Use “Open editor” to change the real calendar.</p>
-      <form id="runForm" onsubmit="return false;">
-        <div class="field">
-          <label for="runScope">Scope</label>
-          <select id="runScope" name="scope">
-            <option value="day">Today / selected day</option>
-            <option value="week">This week</option>
-            <option value="custom">Custom date</option>
-          </select>
-        </div>
-        <div class="field-row" style="margin-top:1rem;">
-          <div class="field">
-            <label for="runDate">Date</label>
-            <input type="date" id="runDate" name="date" />
-          </div>
-          <div class="field">
-            <label for="runLang">Language</label>
-            <select id="runLang" name="lang">
-              <option value="all">All</option>
-              <option value="it">Italian</option>
-              <option value="pt">Portuguese</option>
-            </select>
-          </div>
-        </div>
-        <div class="field" style="margin-top:1rem;">
-          <span class="nav-title" style="margin-bottom:0.25rem;">Channels</span>
-          <div class="check-row">
-            <label><input type="checkbox" name="ch" value="instagram" checked /> Instagram</label>
-            <label><input type="checkbox" name="ch" value="facebook" checked /> Facebook</label>
-            <label><input type="checkbox" name="ch" value="tiktok" checked /> TikTok</label>
-          </div>
-        </div>
-        <div class="field" style="margin-top:1rem;">
-          <label for="runNote">Note (optional)</label>
-          <textarea id="runNote" placeholder="Short note for your team…"></textarea>
-        </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn-modal primary" id="runSaveBtn">Save draft</button>
-          <a class="btn-modal" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Open editor</a>
-        </div>
-        <p class="modal-note" id="runDraftMsg" style="margin-top:0.75rem;"></p>
-      </form>
-    </div>
-  </dialog>
-
-  <dialog class="dash-modal" id="toolsModal" aria-labelledby="toolsModalTitle">
-    <div class="modal-head">
-      <h2 id="toolsModalTitle">Tools</h2>
-      <button type="button" class="modal-close" aria-label="Close" data-close-modal>&times;</button>
-    </div>
-    <div class="modal-body">
-      <p class="hint">Quick links to repo files and actions.</p>
-      <div class="modal-actions" style="flex-direction:column;align-items:stretch;">
-        <a class="btn-modal primary" href="https://github.com/gmphub/botnet/actions/workflows/daily.yml" rel="noopener">Workflow runs</a>
-        <a class="btn-modal" href="https://github.com/gmphub/botnet/actions" rel="noopener">All actions</a>
-        <a class="btn-modal" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Calendar (JSON)</a>
-        <a class="btn-modal" href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">Secrets</a>
-        <a class="btn-modal" href="https://github.com/gmphub/botnet/tree/main/out" rel="noopener">Media folder (out)</a>
-        <a class="btn-modal" href="https://github.com/gmphub/botnet/tree/main/assets" rel="noopener">Assets folder</a>
-      </div>
-    </div>
-  </dialog>
-
-  <footer class="empty"></footer>
 
   <script>
     (function () {
@@ -127,8 +561,7 @@
 
       function applyTheme(t) {
         root.setAttribute('data-theme', t);
-        themeBtn.textContent = t === 'dark' ? '☀ Light' : '🌙 Dark';
-        themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        themeBtn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
       }
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === 'dark' || saved === 'light') applyTheme(saved);
@@ -152,61 +585,12 @@
             document.body.appendChild(ta);
             ta.select();
             try { document.execCommand('copy'); copyToast.textContent = 'Copied'; }
-            catch (err) { copyToast.textContent = 'Could not copy'; }
+            catch (err) { copyToast.textContent = 'Nope'; }
             document.body.removeChild(ta);
           }
           setTimeout(function () { copyToast.textContent = ''; }, 2000);
         });
       }
-
-      function openDialog(id){
-        var d = document.getElementById(id);
-        if(d && typeof d.showModal === 'function') d.showModal();
-      }
-      document.getElementById('openRunModal') && document.getElementById('openRunModal').addEventListener('click', function(){ openDialog('runModal'); });
-      document.getElementById('openToolsModal') && document.getElementById('openToolsModal').addEventListener('click', function(){ openDialog('toolsModal'); });
-      document.querySelectorAll('[data-close-modal]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var dlg = b.closest('dialog');
-          if(dlg) dlg.close();
-        });
-      });
-      document.querySelectorAll('dialog.dash-modal').forEach(function(dlg){
-        dlg.addEventListener('click', function(e){
-          if(e.target === dlg) dlg.close();
-        });
-      });
-      (function initRunDraft(){
-        try {
-          var raw = localStorage.getItem('fluencia-run-draft');
-          if(!raw) return;
-          var d = JSON.parse(raw);
-          if(d.scope) document.getElementById('runScope').value = d.scope;
-          if(d.date) document.getElementById('runDate').value = d.date;
-          if(d.lang) document.getElementById('runLang').value = d.lang;
-          if(d.note != null) document.getElementById('runNote').value = d.note;
-          if(Array.isArray(d.channels)){
-            document.querySelectorAll('input[name="ch"]').forEach(function(cb){ cb.checked = d.channels.indexOf(cb.value) >= 0; });
-          }
-        } catch(e){}
-      })();
-      document.getElementById('runForm') && document.getElementById('runForm').addEventListener('submit', function(){
-        var scope = document.getElementById('runScope').value;
-        var date = document.getElementById('runDate').value;
-        var lang = document.getElementById('runLang').value;
-        var note = document.getElementById('runNote').value;
-        var channels = [];
-        document.querySelectorAll('input[name="ch"]:checked').forEach(function(cb){ channels.push(cb.value); });
-        try {
-          localStorage.setItem('fluencia-run-draft', JSON.stringify({scope:scope,date:date,lang:lang,note:note,channels:channels,savedAt: new Date().toISOString()}));
-          var msg = document.getElementById('runDraftMsg');
-          if(msg) msg.textContent = 'Draft saved on this device.';
-          setTimeout(function(){ if(msg) msg.textContent = ''; }, 4000);
-        } catch(e){
-          var msg2 = document.getElementById('runDraftMsg');
-          if(msg2) msg2.textContent = 'Could not save (storage blocked).';
-        }
-      });
 
       const elContent = document.getElementById('content');
       const fWeek = document.getElementById('fWeek');
@@ -216,133 +600,91 @@
       let filterLang = 'all';
       let filterSocial = 'all';
 
-      function esc(s){
-        var d = document.createElement('div');
+      function esc(s) {
+        const d = document.createElement('div');
         d.textContent = s == null ? '' : String(s);
         return d.innerHTML;
       }
-      function isoWeekKey(dateStr){
-        var d = new Date(dateStr + 'T12:00:00Z');
-        if(isNaN(d.getTime())) return 'unknown';
-        var dayNum = d.getUTCDay() || 7;
+      function isoWeekKey(dateStr) {
+        const d = new Date(dateStr + 'T12:00:00Z');
+        if (isNaN(d.getTime())) return 'unknown';
+        const dayNum = d.getUTCDay() || 7;
         d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-        var yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-        var weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
         return d.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
       }
-      function weekLabel(key){
-        if(key === 'unknown') return 'Unknown week';
+      function weekLabel(key) {
+        if (key === 'unknown') return 'Unknown week';
         return 'Week ' + key.replace(/^\d{4}-W/, '') + ' · ' + key.slice(0, 4);
       }
-      function postTargets(p){
-        var t = ['instagram', 'facebook'];
-        if(p.format === 'reel') t.push('tiktok');
+      function postTargets(p) {
+        const t = ['instagram', 'facebook'];
+        if (p.format === 'reel') t.push('tiktok');
         return t;
       }
-      function matchesFilters(p){
-        if(filterLang !== 'all' && p.lang !== filterLang) return false;
-        if(fDay.value && p.date !== fDay.value) return false;
-        if(fWeek.value !== 'all' && isoWeekKey(p.date) !== fWeek.value) return false;
-        if(filterSocial !== 'all' && !postTargets(p).includes(filterSocial)) return false;
+      function matchesFilters(p) {
+        if (filterLang !== 'all' && p.lang !== filterLang) return false;
+        if (fDay.value && p.date !== fDay.value) return false;
+        if (fWeek.value !== 'all' && isoWeekKey(p.date) !== fWeek.value) return false;
+        if (filterSocial !== 'all' && !postTargets(p).includes(filterSocial)) return false;
         return true;
       }
-      function publishEntriesForPost(postId){
-        return Object.keys(stateMap).filter(function(k){ return k.indexOf(postId + ':') === 0; }).map(function(k){ return k.split(':').slice(1).join(':'); });
+      function publishEntriesForPost(postId) {
+        return Object.keys(stateMap).filter(k => k.startsWith(postId + ':')).map(k => k.split(':').slice(1).join(':'));
       }
-      function mediaHtml(p){
-        var id = p.id;
-        var rel, tag;
-        if(p.format === 'reel'){
-          rel = 'out/' + id + '/reel.mp4';
-          tag = 'video';
-        } else {
-          rel = 'out/' + id + '/slide_1.jpg';
-          tag = 'img';
+      function mediaHtml(p) {
+        const id = p.id;
+        if (p.format === 'reel') {
+          const rel = 'out/' + id + '/reel.mp4';
+          return '<div class="card-media reel-media"><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
         }
-        var src = "../" + esc(rel);
-        var mediaEl = '';
-        if(tag === 'video'){
-          mediaEl = '<video controls playsinline preload="metadata" aria-label="Reel video ' + esc(id) + '" src="' + src + '"></video>';
-        } else {
-          mediaEl = '<img src="' + src + '" alt="Slide preview for ' + esc(id) + '" loading="lazy" onerror='this.style.display=' + String.fromCharCode(39) + 'none' + String.fromCharCode(39) + ';var f=this.nextElementSibling;if(f)f.style.display=' + String.fromCharCode(39) + 'flex' + String.fromCharCode(39) + ';' + '' /><div class="media-fallback" style="display:none;">No preview<br><a href="' + src + '">Open slide_1.jpg</a></div>';
-        }
-        return '<div class="card-media"><button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">' + BE + '</button>' + mediaEl + '</div>';
+        const rel = 'out/' + id + '/slide_1.jpg';
+        return '<div class="card-media"><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
       }
-      function slidesHtml(p){
-        if(!p.slides || !p.slides.length) return '';
-        var html = '<div class="block-label">Slides</div><ol class="slides-list">';
-        p.slides.forEach(function(s, i){
+      function slidesHtml(p) {
+        if (!p.slides || !p.slides.length) return '';
+        let html = '<div class="block-label">Slides</div><ol class="slides-list">';
+        p.slides.forEach(function (s, i) {
           html += '<li><span class="stitle">' + esc(s.title || ('Slide ' + (i + 1))) + '</span>';
-          if(s.body) html += '<span class="sbody">' + esc(s.body) + '</span></li>';
+          if (s.body) html += '<span class="sbody">' + esc(s.body) + '</span></li>';
         });
         html += '</ol>';
         return html;
       }
-      function render(){
-        if(!allPosts.length){
-          elContent.innerHTML = '<div class="empty-state"><p class="empty-title">No campaigns loaded</p><p class="empty-hint">Run a local server from <code>fluencia-social 2</code> and open <code>http://localhost:8765/dashboard/</code>.</p></div>';
-          document.getElementById('sTotal').textContent = '0';
-          document.getElementById('sIt').textContent = '0';
-          document.getElementById('sPt').textContent = '0';
-          document.getElementById('sApproved').textContent = '0 / 0';
-          return;
-        }
-        var filtered = allPosts.filter(matchesFilters);
-        document.getElementById('sTotal').textContent = String(filtered.length);
-        document.getElementById('sIt').textContent = String(filtered.filter(function(p){ return p.lang === 'it'; }).length);
-        document.getElementById('sPt').textContent = String(filtered.filter(function(p){ return p.lang === 'pt'; }).length);
-        var approved = filtered.filter(function(p){ return p.approved; }).length;
+      function render() {
+        const filtered = allPosts.filter(matchesFilters);
+        document.getElementById('sTotal').textContent = filtered.length;
+        document.getElementById('sIt').textContent = filtered.filter(p => p.lang === 'it').length;
+        document.getElementById('sPt').textContent = filtered.filter(p => p.lang === 'pt').length;
+        const approved = filtered.filter(p => p.approved).length;
         document.getElementById('sApproved').textContent = approved + ' / ' + filtered.length;
-        if(filtered.length === 0){
-          elContent.innerHTML = '<div class="empty-state"><p class="empty-title">No posts match these filters</p><p class="empty-hint">Try a different language, platform, week, or clear filters.</p></div>';
-          return;
-        }
-        var byWeek = new Map();
-        filtered.forEach(function(p){
-          var wk = isoWeekKey(p.date);
-          if(!byWeek.has(wk)) byWeek.set(wk, []);
-          byWeek.get(wk).push(p);
-        });
-        var weekKeys = Array.from(byWeek.keys()).sort();
-        var html = '';
-        weekKeys.forEach(function(wk){
-          var posts = byWeek.get(wk).slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
-          html += '<section class="week-block"><h2 class="week-head">' + esc(weekLabel(wk)) + '</h2>';
-          var byDay = new Map();
-          posts.forEach(function(p){ if(!byDay.has(p.date)) byDay.set(p.date, []); byDay.get(p.date).push(p); });
-          Array.from(byDay.keys()).sort().forEach(function(day){
-            var safe = String(day).replace(/[^a-zA-Z0-9_-]/g, '_');
-            html += '<div class="day-group" data-open="false"><button type="button" class="day-toggle" aria-expanded="false" aria-controls="day-' + esc(safe) + '">' +
-              '<span>' + esc(day) + '</span><span class="chev" aria-hidden="true">' + RI + '</span></button>' +
-              '<button type="button" class="day-launch" data-day="' + esc(day) + '">Launch</button>' +
-              '<div class="grid" id="day-' + esc(safe) + '">';
-            byDay.get(day).forEach(function(p){
-              var targets = postTargets(p);
-              var pubs = publishEntriesForPost(p.id);
-              var langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
-              var langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
-              var pillHtml = ['instagram','facebook','tiktok'].map(function(name){
-                return '<span class="pill' + (targets.indexOf(name) >= 0 ? '' : ' off') + '">' + name + '</span>';
-              }).join('');
-              var pubHtml = pubs.length
-                ? '<ul>' + pubs.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
-                : '<ul><li class="none">No publish records</li></ul>';
-              var cardTitle = (p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id;
-              var detailsId = 'det-' + String(p.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-              html += '<article class="card" data-open="false">' + mediaHtml(p) +
-                '<div class="card-body">' +
-                '<div class="card-head"><div class="badges">' +
-                '<span class="badge ' + langCls + '">' + langLabel + '</span>' +
-                '<span class="badge format">' + esc(p.format || '—') + '</span>' +
-                '<span class="badge ' + (p.approved ? 'approved' : 'draft') + '">' + (p.approved ? 'Approved' : 'Draft') + '</span>' +
-                '</div><time class="date" datetime="' + esc(p.date) + '">' + esc(p.date) + '</time></div>' +
-                '<h3 class="card-title">' + esc(cardTitle) + '</h3>' +
-                '<p class="caption">' + esc(p.caption || '') + '</p>' +
-                '<div class="card-details" id="' + esc(detailsId) + '">' +
+        if (filtered.length === 0) { elContent.innerHTML = '<p class="empty">No posts match these filters.</p>'; return; }
+        const byWeek = new Map();
+        filtered.forEach(function (p) { const wk = isoWeekKey(p.date); if (!byWeek.has(wk)) byWeek.set(wk, []); byWeek.get(wk).push(p); });
+        const weekKeys = Array.from(byWeek.keys()).sort();
+        let html = '';
+        weekKeys.forEach(function (wk) {
+          const posts = byWeek.get(wk).slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
+          html += '<section class="week-block"><h3 class="week-head">' + esc(weekLabel(wk)) + '</h3>';
+          const byDay = new Map();
+          posts.forEach(function (p) { if (!byDay.has(p.date)) byDay.set(p.date, []); byDay.get(p.date).push(p); });
+          Array.from(byDay.keys()).sort().forEach(function (day) {
+            html += '<div class="day-group"><div class="day-label">' + esc(day) + '</div><div class="grid">';
+            byDay.get(day).forEach(function (p) {
+              const targets = postTargets(p);
+              const pubs = publishEntriesForPost(p.id);
+              const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
+              const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
+              const pillHtml = ['instagram','facebook','tiktok'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
+              const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
+              html += '<article class="card">' + mediaHtml(p) + '<div class="card-body">' +
+                '<div class="card-head"><div class="badges"><span class="badge ' + langCls + '">' + langLabel + '</span><span class="badge format">' + esc(p.format||'—') + '</span><span class="badge ' + (p.approved?'approved':'draft') + '">' + (p.approved?'Approved':'Draft') + '</span></div><time class="date">' + esc(p.date) + '</time></div>' +
+                '<h4 class="card-title">' + esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id) + '</h4>' +
+                '<p class="caption">' + esc(p.caption||'') + '</p>' +
                 '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' + slidesHtml(p) +
-                '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag ? ' · ' + esc(p.tag) : '') + '</div>' +
-                '<div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
-                '</div></div></article>';
+                '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag?' · '+esc(p.tag):'') + '</div><div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
+                '</div></article>';
             });
             html += '</div></div>';
           });
@@ -350,91 +692,43 @@
         });
         elContent.innerHTML = html;
       }
-      function fillWeekOptions(posts){
-        var weeks = new Set();
-        posts.forEach(function(p){ weeks.add(isoWeekKey(p.date)); });
-        var arr = Array.from(weeks).sort();
-        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(function(w){
-          return '<option value="' + esc(w) + '">' + esc(weekLabel(w)) + '</option>';
-        }).join('');
+      function fillWeekOptions(posts) {
+        const weeks = new Set(); posts.forEach(function(p){ weeks.add(isoWeekKey(p.date)); });
+        const arr = Array.from(weeks).sort();
+        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(function(w){ return '<option value="'+esc(w)+'">'+esc(weekLabel(w))+'</option>'; }).join('');
       }
       document.querySelectorAll('.nav-tab[data-lang]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          filterLang = btn.getAttribute('data-lang');
-          document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-          render();
-        });
+        btn.addEventListener('click', function(){ filterLang = btn.getAttribute('data-lang'); document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); }); render(); });
       });
       document.querySelectorAll('.nav-tab[data-social]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          filterSocial = btn.getAttribute('data-social');
-          document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-          render();
-        });
+        btn.addEventListener('click', function(){ filterSocial = btn.getAttribute('data-social'); document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); }); render(); });
       });
       fWeek.addEventListener('change', render);
       fDay.addEventListener('change', render);
       document.getElementById('clearFilters').addEventListener('click', function(){
-        filterLang = 'all'; filterSocial = 'all'; fWeek.value = 'all'; fDay.value = '';
-        document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === 'all' ? 'true' : 'false'); });
-        document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social') === 'all' ? 'true' : 'false'); });
+        filterLang='all'; filterSocial='all'; fWeek.value='all'; fDay.value='';
+        document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')==='all'?'true':'false'); });
+        document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social')==='all'?'true':'false'); });
         render();
       });
-      elContent.addEventListener('click', function(e){
-        if(e.target.closest('.day-launch')) return;
-        var dayBtn = e.target.closest('.day-toggle');
-        if(!dayBtn) return;
-        var group = dayBtn.closest('.day-group');
-        if(!group) return;
-        var open = group.getAttribute('data-open') === 'true';
-        group.setAttribute('data-open', open ? 'false' : 'true');
-        dayBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        dayBtn.querySelector('.chev').textContent = open ? RI : BE;
-      });
-      elContent.addEventListener('click', function(e){
-        var expand = e.target.closest('.card-expand');
-        if(!expand) return;
-        var card = expand.closest('.card');
-        if(!card) return;
-        var open = card.getAttribute('data-open') === 'true';
-        card.setAttribute('data-open', open ? 'false' : 'true');
-        expand.setAttribute('aria-expanded', open ? 'false' : 'true');
-        expand.textContent = open ? BE : UP;
-      });
-      elContent.addEventListener('click', function(e){
-        var launch = e.target.closest('.day-launch');
-        if(!launch) return;
-        var day = launch.getAttribute('data-day');
-        var scopeSel = document.getElementById('runScope');
-        var dateIn = document.getElementById('runDate');
-        if(scopeSel) scopeSel.value = 'day';
-        if(dateIn) dateIn.value = day;
-        openDialog('runModal');
-      });
       async function load(){
-        elContent.innerHTML = '<div class="loading-state" role="status" aria-live="polite"><span class="loading-dot" aria-hidden="true"></span> Loading campaigns…</div>';
         try {
-          var calRes = await fetch('../content/calendar.json', { cache: 'no-store' });
-          if(!calRes.ok) throw new Error('HTTP ' + calRes.status);
-          var cal = await calRes.json();
-          stateMap = {};
-          try {
-            var stRes = await fetch('../state/published.json', { cache: 'no-store' });
-            if(stRes && stRes.ok) stateMap = await stRes.json();
-          } catch(e2){ stateMap = {}; }
-          allPosts = (cal.posts || []).slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
-          fillWeekOptions(allPosts);
-          render();
+          const [calRes, stRes] = await Promise.all([fetch('../content/calendar.json',{cache:'no-store'}), fetch('../state/published.json',{cache:'no-store'}).catch(function(){return null;})]);
+          if(!calRes.ok) throw new Error('calendar.json: '+calRes.status);
+          const cal = await calRes.json(); stateMap = {};
+          if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
+          elNotice.style.display='none';
+          allPosts = (cal.posts||[]).slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
+          fillWeekOptions(allPosts); render();
         } catch(err){
-          var hint = '';
-          if(location.protocol === 'file:'){
-            hint = '<p class="empty-hint">You opened this as a file (<code>file://</code>). Browsers block loading <code>calendar.json</code> that way.</p>';
-          }
-          elContent.innerHTML = '<div class="empty-state empty-state--error" role="alert"><p class="empty-title">Could not load data</p>' + hint +
-            '<p class="empty-hint">Start a local server in the <code>fluencia-social 2</code> folder:</p>' +
-            '<p class="empty-cmd"><code>python3 -m http.server 8765</code></p>' +
-            '<p class="empty-hint">Then open <code>http://localhost:8765/dashboard/</code></p>' +
-            '<p class="empty-detail">' + esc(err && err.message ? err.message : String(err)) + '</p></div>';
+          elContent.innerHTML = '<p class="empty">Could not load data. Run a local server from <code>fluencia-social 2</code> and open <code>/dashboard/</code>.</p>';
+        }
+      }
+      load();
+    })();
+  </script>
+</body>
+</html>rderStyle='solid'; elNotice.style.borderColor='var(--warn)'; elContent.innerHTML='';
         }
       }
       load();
