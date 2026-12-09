@@ -6,7 +6,7 @@
   <title>Fluencia Bot Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f3ef;
@@ -22,23 +22,31 @@
       --pending: #78716c;
       --btn-bg: #ebeae5;
       --btn-ink: #1a1916;
-      --nav-bg: rgba(244,243,239,0.92);
+      --nav-bg: rgba(252,251,248,0.88);
+      --cmd-bg: #1e1e1c;
+      --cmd-ink: #e8e7e2;
+      --cmd-muted: #9a9890;
+      --accent: #2d2c28;
     }
     [data-theme="dark"] {
-      --bg: #141311;
-      --surface: #1c1b18;
-      --surface2: #252420;
+      --bg: #121210;
+      --surface: #1a1916;
+      --surface2: #242320;
       --ink: #eae8e1;
       --muted: #a8a69c;
       --line: #333129;
-      --it: #60a5fa;
+      --it: #7dd3fc;
       --pt: #5eead4;
       --ok: #4ade80;
       --warn: #fbbf24;
       --pending: #a8a29e;
       --btn-bg: #2c2b26;
       --btn-ink: #eae8e1;
-      --nav-bg: rgba(20,19,17,0.92);
+      --nav-bg: rgba(18,18,16,0.92);
+      --cmd-bg: #0d0d0c;
+      --cmd-ink: #e8e7e2;
+      --cmd-muted: #8a8880;
+      --accent: #f5f4ef;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -47,107 +55,133 @@
       font-family: "DM Sans", "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(ellipse 120% 80% at 100% -20%, rgba(29, 78, 216, 0.12), transparent 50%),
-        radial-gradient(ellipse 90% 60% at 0% 100%, rgba(15, 118, 110, 0.1), transparent 45%),
+        radial-gradient(ellipse 100% 70% at 100% -10%, rgba(29, 78, 216, 0.08), transparent 45%),
+        radial-gradient(ellipse 80% 50% at 0% 100%, rgba(15, 118, 110, 0.06), transparent 40%),
         var(--bg);
       min-height: 100vh;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.5;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    @media (min-width: 640px) { .shell { padding: 2rem 2rem 5rem; } }
+
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0;
-      padding-bottom: 1.25rem;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
     }
-    .head-left { flex: 1 1 260px; min-width: 0; }
-    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .head-left { flex: 1 1 280px; }
+    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
     .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 600;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
     h1 {
       font-family: "Fraunces", Georgia, serif;
       font-weight: 700;
-      font-size: clamp(1.85rem, 3.5vw, 2.85rem);
-      line-height: 1.1;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.05;
       margin: 0;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
-    .tagline { color: var(--muted); max-width: 40rem; margin: 0.5rem 0 0; font-size: 0.92rem; line-height: 1.5; }
-    .meta { text-align: right; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
-    .meta a { color: var(--it); text-decoration: none; }
+    .tagline {
+      color: var(--muted);
+      max-width: 42rem;
+      margin: 0.65rem 0 0;
+      font-size: 0.98rem;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); line-height: 1.6; text-align: right; }
+    .meta a { color: var(--it); text-decoration: none; font-weight: 500; }
     .meta a:hover { text-decoration: underline; }
     .theme-btn {
       appearance: none;
       border: 1px solid var(--line);
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      padding: 0.45rem 0.8rem;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       font: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
     .theme-btn:hover { border-color: var(--muted); }
+
     /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      margin: 0 -1.25rem 1.75rem;
-      padding: 0.85rem 1.25rem 1rem;
+      z-index: 100;
+      margin: 0 -1.25rem 2rem;
+      padding: 0;
       background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 24px -8px rgba(0,0,0,0.08);
     }
+    @media (min-width: 640px) { .navbar { margin-left: -2rem; margin-right: -2rem; } }
     .navbar-inner {
-      max-width: 1280px;
+      max-width: 1440px;
       margin: 0 auto;
+      padding: 1rem 1.25rem 1.15rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 1.25rem 2rem;
+      align-items: stretch;
+      gap: 1.5rem 2.5rem;
     }
-    .nav-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .nav-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
+    @media (min-width: 640px) { .navbar-inner { padding: 1.25rem 2rem 1.35rem; } }
+    .nav-block { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .nav-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .nav-title::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.6;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .nav-tab {
       appearance: none;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
       font: inherit;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
-    .nav-tab:hover { border-color: var(--muted); }
+    .nav-tab:hover { border-color: var(--muted); transform: translateY(-1px); }
     .nav-tab[aria-pressed="true"] {
-      background: var(--ink);
+      background: var(--accent);
       color: var(--bg);
-      border-color: var(--ink);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px -4px rgba(0,0,0,0.25);
     }
     [data-theme="dark"] .nav-tab[aria-pressed="true"] {
       background: var(--surface2);
@@ -156,84 +190,177 @@
     }
     .nav-field select, .nav-field input[type="date"] {
       font: inherit;
-      font-size: 0.82rem;
-      padding: 0.4rem 0.55rem;
-      border-radius: 8px;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      min-width: 11rem;
+      min-width: 12rem;
     }
     .nav-clear {
       appearance: none;
-      border: 1px dashed var(--line);
+      border: none;
       background: transparent;
       color: var(--muted);
-      padding: 0.4rem 0.75rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      align-self: flex-end;
+    }
+    .nav-clear:hover { color: var(--ink); }
+
+    /* Command panel */
+    .cmd-panel {
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 8px 40px -24px rgba(0,0,0,0.2);
+    }
+    .cmd-head {
+      padding: 1.25rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cmd-head h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .cmd-head p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.88rem; max-width: 52rem; }
+    .cmd-body { padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 900px) { .cmd-body { grid-template-columns: 1fr 1fr; } }
+    .cmd-block h3 {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+    .cmd-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .cmd-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--it);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .cmd-links a:hover { text-decoration: underline; }
+    .cmd-snippet {
+      background: var(--cmd-bg);
+      color: var(--cmd-ink);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .cmd-snippet .c { color: var(--cmd-muted); }
+    .cmd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.65rem; }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+      padding: 0.35rem 0.75rem;
       border-radius: 8px;
       font: inherit;
       font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
-      align-self: flex-end;
     }
-    .nav-clear:hover { color: var(--ink); border-color: var(--muted); }
+    .copy-btn:hover { border-color: var(--muted); }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
     .stat {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
     }
-    .stat .label { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .stat .value { font-family: "Fraunces", serif; font-size: 1.7rem; font-weight: 700; margin-top: 0.25rem; letter-spacing: -0.03em; }
+    .stat .label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat .value { font-family: "Fraunces", serif; font-size: 2rem; font-weight: 700; margin-top: 0.35rem; letter-spacing: -0.04em; }
     .stat.it .value { color: var(--it); }
     .stat.pt .value { color: var(--pt); }
+
     .section-title {
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
-      font-weight: 600;
-      margin: 0 0 1rem;
+      font-weight: 700;
+      margin: 0 0 1.25rem;
     }
-    .week-block { margin-bottom: 2.25rem; }
+    .week-block { margin-bottom: 3rem; }
     .week-head {
       font-family: "Fraunces", serif;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 600;
-      margin: 0 0 1rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 2px solid var(--line);
-      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+      letter-spacing: -0.03em;
     }
-    .day-group { margin-bottom: 1.35rem; }
+    .day-group { margin-bottom: 2rem; }
     .day-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
+    .day-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    /* Card grid: 3 cols large, 2 medium, 1 small */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { border-color: var(--muted); }
+    .card:hover {
+      border-color: var(--muted);
+      box-shadow: 0 20px 50px -30px rgba(0,0,0,0.35);
+    }
     .card-media {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -241,7 +368,7 @@
       position: relative;
       overflow: hidden;
     }
-    .card-media.reel-media { aspect-ratio: 9 / 16; max-height: 420px; }
+    .card-media.reel-media { aspect-ratio: 9 / 16; max-height: min(480px, 70vh); }
     .card-media img {
       width: 100%;
       height: 100%;
@@ -253,7 +380,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      background: #0a0a0a;
+      background: #0c0c0c;
     }
     .card-media .media-fallback {
       position: absolute;
@@ -263,183 +390,225 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 1rem;
+      padding: 1.5rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
     .card-media .media-fallback a { color: var(--it); font-size: 0.75rem; word-break: break-all; }
-    .card-body { padding: 1.1rem 1.25rem 1.2rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .card-body { padding: 1.25rem 1.35rem 1.35rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
     .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .badge {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.2rem 0.4rem;
-      border-radius: 5px;
+      padding: 0.22rem 0.45rem;
+      border-radius: 4px;
       border: 1px solid transparent;
     }
-    .badge.lang-it { background: rgba(29,78,216,0.12); color: var(--it); border-color: rgba(29,78,216,0.35); }
-    [data-theme="dark"] .badge.lang-it { background: rgba(96,165,250,0.15); }
-    .badge.lang-pt { background: rgba(15,118,110,0.12); color: var(--pt); border-color: rgba(15,118,110,0.35); }
+    .badge.lang-it { background: rgba(29,78,216,0.1); color: var(--it); border-color: rgba(29,78,216,0.3); }
+    [data-theme="dark"] .badge.lang-it { background: rgba(125,211,252,0.12); }
+    .badge.lang-pt { background: rgba(15,118,110,0.1); color: var(--pt); border-color: rgba(15,118,110,0.3); }
     [data-theme="dark"] .badge.lang-pt { background: rgba(94,234,212,0.12); }
     .badge.format { background: var(--surface2); color: var(--muted); border-color: var(--line); }
-    .badge.approved { background: rgba(21,128,61,0.12); color: var(--ok); border-color: rgba(21,128,61,0.4); }
-    .badge.draft { background: rgba(180,83,7,0.1); color: var(--warn); border-color: rgba(180,83,7,0.4); }
-    .date { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.85rem; color: var(--ink); }
+    .badge.approved { background: rgba(21,128,61,0.1); color: var(--ok); border-color: rgba(21,128,61,0.35); }
+    .badge.draft { background: rgba(180,83,7,0.1); color: var(--warn); border-color: rgba(180,83,7,0.35); }
+    .date { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.82rem; color: var(--muted); }
     .card-title {
       font-family: "Fraunces", serif;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.3;
       margin: 0;
+      letter-spacing: -0.02em;
     }
     .caption {
-      font-size: 0.82rem;
-      line-height: 1.5;
+      font-size: 0.85rem;
+      line-height: 1.55;
       color: var(--muted);
       margin: 0;
       white-space: pre-line;
     }
     .block-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      font-weight: 600;
-      margin: 0.35rem 0 0.25rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.35rem;
     }
-    .platforms { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .platforms { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .pill {
-      font-size: 0.65rem;
-      padding: 0.18rem 0.45rem;
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 6px;
       border: 1px solid var(--line);
       background: var(--surface2);
       color: var(--ink);
     }
-    .pill.off { opacity: 0.5; text-decoration: line-through; text-decoration-color: var(--muted); }
+    .pill.off { opacity: 0.45; text-decoration: line-through; text-decoration-color: var(--muted); }
     .slides-list {
       margin: 0;
       padding-left: 1.1rem;
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: 0.8rem;
+      line-height: 1.5;
       color: var(--ink);
     }
-    .slides-list li { margin-bottom: 0.45rem; }
-    .slides-list li:last-child { margin-bottom: 0; }
+    .slides-list li { margin-bottom: 0.5rem; }
     .slides-list .stitle { font-weight: 600; display: block; }
     .slides-list .sbody { color: var(--muted); display: block; margin-top: 0.1rem; white-space: pre-line; }
     .foot {
       margin-top: auto;
-      padding-top: 0.65rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--line);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
-    .foot code { font-size: 0.65rem; background: var(--surface2); padding: 0.1rem 0.3rem; border-radius: 4px; color: var(--ink); }
-    .pub-row { margin-top: 0.4rem; }
-    .pub-row ul { list-style: none; padding: 0; margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .foot code { font-size: 0.68rem; font-family: "JetBrains Mono", monospace; background: var(--surface2); padding: 0.12rem 0.35rem; border-radius: 4px; color: var(--ink); }
+    .pub-row { margin-top: 0.5rem; }
+    .pub-row ul { list-style: none; padding: 0; margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .pub-row li {
       font-size: 0.62rem;
-      padding: 0.15rem 0.35rem;
+      padding: 0.18rem 0.4rem;
       border-radius: 4px;
-      background: rgba(21,128,61,0.12);
+      background: rgba(21,128,61,0.1);
       color: var(--ok);
-      border: 1px solid rgba(21,128,61,0.35);
+      border: 1px solid rgba(21,128,61,0.3);
     }
     .pub-row li.none { background: var(--surface2); color: var(--pending); border-color: var(--line); }
     .notice {
       background: var(--surface);
       border: 1px dashed var(--line);
       border-radius: 12px;
-      padding: 1rem 1.25rem;
+      padding: 1.1rem 1.35rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.55;
-      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
     }
     .notice strong { color: var(--ink); }
     .notice code { font-size: 0.8em; background: var(--surface2); padding: 0.1rem 0.35rem; border-radius: 4px; color: var(--ink); }
-    .empty { color: var(--muted); font-size: 0.95rem; padding: 2rem 0; }
+    .empty { color: var(--muted); font-size: 1rem; padding: 3rem 0; text-align: center; }
     footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
       border-top: 1px solid var(--line);
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.7;
     }
     footer a { color: var(--ink); }
     @media (max-width: 640px) {
       .meta { text-align: left; width: 100%; }
       .head-right { width: 100%; }
-      .navbar { margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; }
+      .navbar { margin-left: -1.25rem; margin-right: -1.25rem; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="shell">
     <header>
       <div class="head-left">
-        <div class="eyebrow">Social automation</div>
-        <h1>Fluencia Bot</h1>
-        <p class="tagline">Campaign cards with media previews, pulled from <code>content/calendar.json</code> and <code>state/published.json</code>. Serve this folder over HTTP to load data.</p>
+        <div class="eyebrow">Fluencia · social bot</div>
+        <h1>Campaign dashboard</h1>
+        <p class="tagline">Browse approved drafts, media previews, and publish state from this repo. Use the command panel below to deploy, edit, and add channels.</p>
       </div>
       <div class="head-right">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙 Dark</button>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
         <div class="meta">
-          <div><a href="https://github.com/gmphub/botnet" rel="noopener">gmphub/botnet</a> · <a href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions</a></div>
+          <div><a href="https://github.com/gmphub/botnet" rel="noopener">gmphub/botnet</a></div>
+          <div><a href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions runs</a></div>
         </div>
       </div>
     </header>
   </div>
 
-  <nav class="navbar" aria-label="Dashboard filters">
+  <nav class="navbar" aria-label="Filters">
     <div class="navbar-inner">
-      <div class="nav-group">
-        <span class="nav-label">Language</span>
-        <div class="nav-tabs" role="group" aria-label="Language filter">
+      <div class="nav-block">
+        <span class="nav-title">Language</span>
+        <div class="nav-tabs" role="group" aria-label="Language">
           <button type="button" class="nav-tab" data-lang="all" aria-pressed="true">All</button>
           <button type="button" class="nav-tab" data-lang="it" aria-pressed="false">Italian</button>
           <button type="button" class="nav-tab" data-lang="pt" aria-pressed="false">Portuguese</button>
         </div>
       </div>
-      <div class="nav-group">
-        <span class="nav-label">Social</span>
-        <div class="nav-tabs" role="group" aria-label="Social target filter">
+      <div class="nav-block">
+        <span class="nav-title">Platform target</span>
+        <div class="nav-tabs" role="group" aria-label="Social target">
           <button type="button" class="nav-tab" data-social="all" aria-pressed="true">All</button>
           <button type="button" class="nav-tab" data-social="instagram" aria-pressed="false">Instagram</button>
           <button type="button" class="nav-tab" data-social="facebook" aria-pressed="false">Facebook</button>
           <button type="button" class="nav-tab" data-social="tiktok" aria-pressed="false">TikTok</button>
         </div>
       </div>
-      <div class="nav-group nav-field">
-        <label class="nav-label" for="fWeek">Week</label>
+      <div class="nav-block nav-field">
+        <label class="nav-title" for="fWeek">Week</label>
         <select id="fWeek"><option value="all">All weeks</option></select>
       </div>
-      <div class="nav-group nav-field">
-        <label class="nav-label" for="fDay">Day</label>
+      <div class="nav-block nav-field">
+        <label class="nav-title" for="fDay">Day</label>
         <input type="date" id="fDay" />
       </div>
-      <div class="nav-group">
-        <span class="nav-label" aria-hidden="true">&nbsp;</span>
-        <button type="button" class="nav-clear" id="clearFilters">Clear</button>
+      <div class="nav-block">
+        <span class="nav-title" style="visibility:hidden;">·</span>
+        <button type="button" class="nav-clear" id="clearFilters">Clear filters</button>
       </div>
     </div>
   </nav>
 
-  <div class="wrap">
+  <div class="shell">
+    <section class="cmd-panel" aria-labelledby="cmd-title">
+      <div class="cmd-head">
+        <div>
+          <h2 id="cmd-title">Command panel</h2>
+          <p>Copy-paste commands for local work, deploy (GitHub), and editing the bot. Adjust paths/usernames if your clone differs.</p>
+        </div>
+      </div>
+      <div class="cmd-body">
+        <div class="cmd-block">
+          <h3>Run locally</h3>
+          <div class="cmd-snippet" id="cmdLocal">cd "/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2"
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env  # fill values, set PUBLIC_BASE_URL
+python render.py --force
+python publish.py approve 2026-12
+python publish.py run --lang it --date 2026-12-03 --dry-run</div>
+          <div class="cmd-row"><button type="button" class="copy-btn" data-copy="cmdLocal">Copy local commands</button></div>
+          <p class="hint">Dashboard dev server: <code>python3 -m http.server 8765</code> then open <code>http://localhost:8765/dashboard/</code>.</p>
+        </div>
+        <div class="cmd-block">
+          <h3>Deploy &amp; GitHub</h3>
+          <div class="cmd-snippet" id="cmdDeploy">cd "/Users/gmpintus/Work/A I/Claude/Social Networks/fluencia-social 2"
+git status
+git add -A
+git commit -m "chore: update calendar/assets"
+git push origin main</div>
+          <div class="cmd-row"><button type="button" class="copy-btn" data-copy="cmdDeploy">Copy git commands</button></div>
+          <p class="hint">Set repo secret <strong>BOT_ENV</strong> at <a href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">GitHub Secrets</a>. Actions: <a href="https://github.com/gmphub/botnet/actions" rel="noopener">workflow runs</a>.</p>
+          <h3 style="margin-top:1.25rem;">Add / edit social media (code)</h3>
+          <ul class="cmd-links">
+            <li><a href="https://github.com/gmphub/botnet/blob/main/publish.py" rel="noopener">Edit <code>publish.py</code> (add platforms in <code>instagram</code>/<code>facebook</code>/<code>tiktok</code> functions)</a></li>
+            <li><a href="https://github.com/gmphub/botnet/blob/main/.github/workflows/daily.yml" rel="noopener">Edit <code>daily.yml</code> (schedule, languages, steps)</a></li>
+            <li><a href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Edit <code>content/calendar.json</code> (posts, captions, slides)</a></li>
+            <li><a href="https://github.com/gmphub/botnet/blob/main/render.py" rel="noopener">Edit <code>render.py</code> (slide/video rendering)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <div class="notice" id="loadNotice">
-      <strong>Serve over HTTP</strong> (not <code>file://</code>): from <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code>, open <code>http://localhost:8765/dashboard/</code>.
+      <strong>Serve over HTTP</strong> (not <code>file://</code>): from <code>fluencia-social 2</code> run <code>python3 -m http.server 8765</code>, then open <code>http://localhost:8765/dashboard/</code>.
     </div>
 
     <div class="stats" id="stats">
       <div class="stat"><div class="label">Shown</div><div class="value" id="sTotal">—</div></div>
-      <div class="stat it"><div class="label">Italian (IT)</div><div class="value" id="sIt">—</div></div>
-      <div class="stat pt"><div class="label">Portuguese (PT)</div><div class="value" id="sPt">—</div></div>
+      <div class="stat it"><div class="label">Italian</div><div class="value" id="sIt">—</div></div>
+      <div class="stat pt"><div class="label">Portuguese</div><div class="value" id="sPt">—</div></div>
       <div class="stat"><div class="label">Approved</div><div class="value" id="sApproved">—</div></div>
     </div>
 
@@ -447,8 +616,7 @@
     <div id="content"></div>
 
     <footer>
-      <div><strong>Targets:</strong> Instagram + Facebook always; TikTok only for <code>reel</code> (draft upload in bot). “Published” = entries in <code>state/published.json</code> (<code>id:platform</code>).</div>
-      <div style="margin-top:0.4rem;">Media previews load from <code>../out/…</code> on the same server. If an image/video is missing, check files under <code>out/</code>.</div>
+      <strong>Targets:</strong> Instagram + Facebook for every post; TikTok upload attempted only when <code>format</code> is <code>reel</code> (draft flow in bot). Published flags come from <code>state/published.json</code> (<code>postId:platform</code>). Media previews load from <code>../out/…</code> on this server.
     </footer>
   </div>
 
@@ -461,7 +629,6 @@
       function applyTheme(t) {
         root.setAttribute('data-theme', t);
         themeBtn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
-        themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       }
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === 'dark' || saved === 'light') applyTheme(saved);
@@ -472,11 +639,34 @@
         localStorage.setItem(THEME_KEY, next);
       });
 
+      document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const id = btn.getAttribute('data-copy');
+          const el = document.getElementById(id);
+          if (!el) return;
+          const text = el.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = old; }, 1600);
+          } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = 'Copy again'; }, 1600);
+          }
+        });
+      });
+
       const elContent = document.getElementById('content');
       const elNotice = document.getElementById('loadNotice');
       const fWeek = document.getElementById('fWeek');
       const fDay = document.getElementById('fDay');
-
       let allPosts = [];
       let stateMap = {};
       let filterLang = 'all';
@@ -487,7 +677,6 @@
         d.textContent = s == null ? '' : String(s);
         return d.innerHTML;
       }
-
       function isoWeekKey(dateStr) {
         const d = new Date(dateStr + 'T12:00:00Z');
         if (isNaN(d.getTime())) return 'unknown';
@@ -497,32 +686,25 @@
         const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
         return d.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
       }
-
       function weekLabel(key) {
         if (key === 'unknown') return 'Unknown week';
-        return 'Week ' + key.replace(/^\d{4}-W/, '') + ' (' + key.slice(0, 4) + ')';
+        return 'Week ' + key.replace(/^\d{4}-W/, '') + ' · ' + key.slice(0, 4);
       }
-
       function postTargets(p) {
         const t = ['instagram', 'facebook'];
         if (p.format === 'reel') t.push('tiktok');
         return t;
       }
-
       function matchesFilters(p) {
         if (filterLang !== 'all' && p.lang !== filterLang) return false;
         if (fDay.value && p.date !== fDay.value) return false;
         if (fWeek.value !== 'all' && isoWeekKey(p.date) !== fWeek.value) return false;
-        if (filterSocial !== 'all') {
-          if (!postTargets(p).includes(filterSocial)) return false;
-        }
+        if (filterSocial !== 'all' && !postTargets(p).includes(filterSocial)) return false;
         return true;
       }
-
       function publishEntriesForPost(postId) {
         return Object.keys(stateMap).filter(k => k.startsWith(postId + ':')).map(k => k.split(':').slice(1).join(':'));
       }
-
       function mediaHtml(p) {
         const id = p.id;
         if (p.format === 'reel') {
@@ -537,11 +719,10 @@
           '<div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div>' +
           '</div>';
       }
-
       function slidesHtml(p) {
         if (!p.slides || !p.slides.length) return '';
         let html = '<div class="block-label">Slides</div><ol class="slides-list">';
-        p.slides.forEach((s, i) => {
+        p.slides.forEach(function (s, i) {
           html += '<li><span class="stitle">' + esc(s.title || ('Slide ' + (i + 1))) + '</span>';
           if (s.body) html += '<span class="sbody">' + esc(s.body) + '</span>';
           html += '</li>';
@@ -549,76 +730,61 @@
         html += '</ol>';
         return html;
       }
-
       function render() {
         const filtered = allPosts.filter(matchesFilters);
-        const it = filtered.filter(p => p.lang === 'it').length;
-        const pt = filtered.filter(p => p.lang === 'pt').length;
-        const approved = filtered.filter(p => p.approved).length;
         document.getElementById('sTotal').textContent = filtered.length;
-        document.getElementById('sIt').textContent = it;
-        document.getElementById('sPt').textContent = pt;
+        document.getElementById('sIt').textContent = filtered.filter(p => p.lang === 'it').length;
+        document.getElementById('sPt').textContent = filtered.filter(p => p.lang === 'pt').length;
+        const approved = filtered.filter(p => p.approved).length;
         document.getElementById('sApproved').textContent = approved + ' / ' + filtered.length;
 
         if (filtered.length === 0) {
-          elContent.innerHTML = '<p class="empty">No posts match the current filters.</p>';
+          elContent.innerHTML = '<p class="empty">No posts match these filters.</p>';
           return;
         }
-
         const byWeek = new Map();
-        filtered.forEach(p => {
+        filtered.forEach(function (p) {
           const wk = isoWeekKey(p.date);
           if (!byWeek.has(wk)) byWeek.set(wk, []);
           byWeek.get(wk).push(p);
         });
         const weekKeys = Array.from(byWeek.keys()).sort();
-
         let html = '';
-        weekKeys.forEach(wk => {
-          const posts = byWeek.get(wk).slice().sort((a, b) => a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang));
+        weekKeys.forEach(function (wk) {
+          const posts = byWeek.get(wk).slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
           html += '<section class="week-block"><h3 class="week-head">' + esc(weekLabel(wk)) + '</h3>';
           const byDay = new Map();
-          posts.forEach(p => {
+          posts.forEach(function (p) {
             if (!byDay.has(p.date)) byDay.set(p.date, []);
             byDay.get(p.date).push(p);
           });
-          Array.from(byDay.keys()).sort().forEach(day => {
+          Array.from(byDay.keys()).sort().forEach(function (day) {
             html += '<div class="day-group"><div class="day-label">' + esc(day) + '</div><div class="grid">';
-            byDay.get(day).forEach(p => {
+            byDay.get(day).forEach(function (p) {
               const targets = postTargets(p);
               const pubs = publishEntriesForPost(p.id);
               const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
               const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
-              const pillHtml = ['instagram', 'facebook', 'tiktok'].map(name => {
-                const on = targets.includes(name);
-                return '<span class="pill' + (on ? '' : ' off') + '">' + name + '</span>';
+              const pillHtml = ['instagram', 'facebook', 'tiktok'].map(function (name) {
+                return '<span class="pill' + (targets.includes(name) ? '' : ' off') + '">' + name + '</span>';
               }).join('');
               const pubHtml = pubs.length
-                ? '<ul>' + pubs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+                ? '<ul>' + pubs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
                 : '<ul><li class="none">No publish records</li></ul>';
-              html += `
-                <article class="card">
-                  ${mediaHtml(p)}
-                  <div class="card-body">
-                    <div class="card-head">
-                      <div class="badges">
-                        <span class="badge ${langCls}">${langLabel}</span>
-                        <span class="badge format">${esc(p.format || '—')}</span>
-                        <span class="badge ${p.approved ? 'approved' : 'draft'}">${p.approved ? 'Approved' : 'Draft'}</span>
-                      </div>
-                      <time class="date" datetime="${esc(p.date)}">${esc(p.date)}</time>
-                    </div>
-                    <h4 class="card-title">${esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id)}</h4>
-                    <p class="caption">${esc(p.caption || '')}</p>
-                    <div><div class="block-label">Platforms</div><div class="platforms">${pillHtml}</div></div>
-                    ${slidesHtml(p)}
-                    <div class="foot">
-                      <div><code>${esc(p.id)}</code>${p.tag ? ' · ' + esc(p.tag) : ''}</div>
-                      <div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>${pubHtml}</div>
-                    </div>
-                  </div>
-                </article>
-              `;
+              html += '<article class="card">' + mediaHtml(p) +
+                '<div class="card-body">' +
+                '<div class="card-head"><div class="badges">' +
+                '<span class="badge ' + langCls + '">' + langLabel + '</span>' +
+                '<span class="badge format">' + esc(p.format || '—') + '</span>' +
+                '<span class="badge ' + (p.approved ? 'approved' : 'draft') + '">' + (p.approved ? 'Approved' : 'Draft') + '</span>' +
+                '</div><time class="date">' + esc(p.date) + '</time></div>' +
+                '<h4 class="card-title">' + esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id) + '</h4>' +
+                '<p class="caption">' + esc(p.caption || '') + '</p>' +
+                '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' +
+                slidesHtml(p) +
+                '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag ? ' · ' + esc(p.tag) : '') + '</div>' +
+                '<div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
+                '</div></article>';
             });
             html += '</div></div>';
           });
@@ -626,54 +792,46 @@
         });
         elContent.innerHTML = html;
       }
-
       function fillWeekOptions(posts) {
         const weeks = new Set();
-        posts.forEach(p => weeks.add(isoWeekKey(p.date)));
+        posts.forEach(function (p) { weeks.add(isoWeekKey(p.date)); });
         const arr = Array.from(weeks).sort();
-        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(w => '<option value="' + esc(w) + '">' + esc(weekLabel(w)) + '</option>').join('');
+        fWeek.innerHTML = '<option value="all">All weeks</option>' + arr.map(function (w) { return '<option value="' + esc(w) + '">' + esc(weekLabel(w)) + '</option>'; }).join('');
       }
-
-      document.querySelectorAll('.nav-tab[data-lang]').forEach(btn => {
+      document.querySelectorAll('.nav-tab[data-lang]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          filterLang = this.getAttribute('data-lang');
-          document.querySelectorAll('.nav-tab[data-lang]').forEach(b => b.setAttribute('aria-pressed', b === this ? 'true' : 'false'));
+          filterLang = btn.getAttribute('data-lang');
+          document.querySelectorAll('.nav-tab[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
           render();
         });
       });
-      document.querySelectorAll('.nav-tab[data-social]').forEach(btn => {
+      document.querySelectorAll('.nav-tab[data-social]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          filterSocial = this.getAttribute('data-social');
-          document.querySelectorAll('.nav-tab[data-social]').forEach(b => b.setAttribute('aria-pressed', b === this ? 'true' : 'false'));
+          filterSocial = btn.getAttribute('data-social');
+          document.querySelectorAll('.nav-tab[data-social]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
           render();
         });
       });
       fWeek.addEventListener('change', render);
       fDay.addEventListener('change', render);
       document.getElementById('clearFilters').addEventListener('click', function () {
-        filterLang = 'all';
-        filterSocial = 'all';
-        fWeek.value = 'all';
-        fDay.value = '';
-        document.querySelectorAll('.nav-tab[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-lang') === 'all' ? 'true' : 'false'));
-        document.querySelectorAll('.nav-tab[data-social]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-social') === 'all' ? 'true' : 'false'));
+        filterLang = 'all'; filterSocial = 'all'; fWeek.value = 'all'; fDay.value = '';
+        document.querySelectorAll('.nav-tab[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === 'all' ? 'true' : 'false'); });
+        document.querySelectorAll('.nav-tab[data-social]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-social') === 'all' ? 'true' : 'false'); });
         render();
       });
-
       async function load() {
         try {
           const [calRes, stRes] = await Promise.all([
             fetch('../content/calendar.json', { cache: 'no-store' }),
-            fetch('../state/published.json', { cache: 'no-store' }).catch(() => null),
+            fetch('../state/published.json', { cache: 'no-store' }).catch(function () { return null; }),
           ]);
           if (!calRes.ok) throw new Error('calendar.json: ' + calRes.status);
           const cal = await calRes.json();
           stateMap = {};
-          if (stRes && stRes.ok) {
-            try { stateMap = await stRes.json(); } catch (e) { stateMap = {}; }
-          }
+          if (stRes && stRes.ok) { try { stateMap = await stRes.json(); } catch (e) { stateMap = {}; } }
           elNotice.style.display = 'none';
-          allPosts = (cal.posts || []).slice().sort((a, b) => a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang));
+          allPosts = (cal.posts || []).slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.lang.localeCompare(b.lang); });
           fillWeekOptions(allPosts);
           render();
         } catch (err) {
