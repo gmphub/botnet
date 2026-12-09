@@ -299,7 +299,71 @@
       border-bottom: 1px solid var(--line);
       letter-spacing: -0.03em;
     }
-    .day-group { margin-bottom: 2rem; }
+    .day-group { margin-bottom: 1.5rem; }
+    .day-toggle {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 0 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .day-toggle:hover { color: var(--ink); }
+    .day-toggle .chev { transition: transform 0.15s ease; opacity: 0.8; font-size: 0.6rem; }
+    .day-group[data-open="true"] .day-toggle .chev { transform: rotate(180deg); }
+    .day-group[data-open="false"] .grid { display: none; }
+    .day-launch {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .day-launch:hover { border-color: var(--muted); background: var(--surface); }
+    .card-details { display: none; flex-direction: column; gap: 0.75rem; }
+    .card[data-open="true"] .card-details { display: flex; }
+    .card-media { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: clamp(200px, 35vw, 480px); background: var(--surface2); overflow: hidden; }
+    .card-expand {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--ink) 14%, var(--surface));
+      color: var(--ink);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .card-expand:hover { border-color: var(--muted); background: color-mix(in srgb, var(--ink) 24%, var(--surface)); }
+    [data-theme="dark"] .card-expand { background: rgba(255,255,255,0.1); border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+    [data-theme="dark"] .card-expand:hover { background: rgba(255,255,255,0.18); }
+    .card-expand[aria-expanded="true"] { transform: rotate(180deg); }
     .day-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -337,6 +401,7 @@
     .card-media {
       width: 100%;
       aspect-ratio: 4 / 5;
+      max-height: clamp(200px, 35vw, 480px);
       background: var(--surface2);
       position: relative;
       overflow: hidden;
@@ -467,6 +532,76 @@
       .head-right { width: 100%; }
       .navbar { margin-left: -1.25rem; margin-right: -1.25rem; }
     }
+    dialog.dash-modal {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0;
+      max-width: min(560px, calc(100vw - 2rem));
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 80px -24px rgba(0,0,0,0.4);
+    }
+    dialog.dash-modal::backdrop { background: rgba(0,0,0,0.45); }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.35rem 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .modal-close:hover { color: var(--ink); }
+    .modal-body { padding: 1.25rem 1.35rem 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .modal-body p.hint { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .field input[type="text"], .field input[type="date"], .field select, .field textarea {
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+    }
+    .field textarea { min-height: 5.5rem; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+    .check-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .check-row label { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink); cursor: pointer; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
+    .btn-modal {
+      appearance: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.1rem;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+    }
+    .btn-modal.primary { background: var(--btn-primary-bg); color: var(--btn-primary-ink); border-color: var(--btn-primary-bg); }
+    [data-theme="dark"] .btn-modal.primary { background: #eae8e1; color: #121210; border-color: #eae8e1; }
+    .modal-note { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin: 0; }
   </style>
 </head>
 <body>
@@ -488,18 +623,81 @@
 
   <div class="action-strip" aria-label="Actions">
     <div class="action-strip-inner">
-      <a class="strip-btn primary" href="https://github.com/gmphub/botnet/actions/workflows/daily.yml" rel="noopener">Run / Workflow</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/actions" rel="noopener">Actions</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Edit calendar</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">Secrets</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/publish.py" rel="noopener">publish.py</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/blob/main/render.py" rel="noopener">render.py</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/tree/main/out" rel="noopener">Media out</a>
-      <a class="strip-btn" href="https://github.com/gmphub/botnet/tree/main/assets" rel="noopener">Assets</a>
+      <button type="button" class="strip-btn primary" id="openRunModal">Run</button>
+      <button type="button" class="strip-btn" id="openToolsModal">Tools</button>
       <button type="button" class="strip-btn" id="copyPathBtn">Copy path</button>
       <span class="strip-toast" id="copyToast" aria-live="polite"></span>
     </div>
   </div>
+
+  <dialog class="dash-modal" id="runModal" aria-labelledby="runModalTitle">
+    <div class="modal-head">
+      <h2 id="runModalTitle">Publish plan</h2>
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint">Set what the bot should publish. Saved on this device only (local draft). Use “Open editor” to change the real calendar.</p>
+      <form id="runForm" onsubmit="return false;">
+        <div class="field">
+          <label for="runScope">Scope</label>
+          <select id="runScope" name="scope">
+            <option value="day">Today / selected day</option>
+            <option value="week">This week</option>
+            <option value="custom">Custom date</option>
+          </select>
+        </div>
+        <div class="field-row" style="margin-top:1rem;">
+          <div class="field">
+            <label for="runDate">Date</label>
+            <input type="date" id="runDate" name="date" />
+          </div>
+          <div class="field">
+            <label for="runLang">Language</label>
+            <select id="runLang" name="lang">
+              <option value="all">All</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:1rem;">
+          <span class="nav-title" style="margin-bottom:0.25rem;">Channels</span>
+          <div class="check-row">
+            <label><input type="checkbox" name="ch" value="instagram" checked /> Instagram</label>
+            <label><input type="checkbox" name="ch" value="facebook" checked /> Facebook</label>
+            <label><input type="checkbox" name="ch" value="tiktok" checked /> TikTok</label>
+          </div>
+        </div>
+        <div class="field" style="margin-top:1rem;">
+          <label for="runNote">Note (optional)</label>
+          <textarea id="runNote" placeholder="Short note for your team…"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-modal primary" id="runSaveBtn">Save draft</button>
+          <a class="btn-modal" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Open editor</a>
+        </div>
+        <p class="modal-note" id="runDraftMsg" style="margin-top:0.75rem;"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="dash-modal" id="toolsModal" aria-labelledby="toolsModalTitle">
+    <div class="modal-head">
+      <h2 id="toolsModalTitle">Tools</h2>
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint">Quick links to repo files and actions.</p>
+      <div class="modal-actions" style="flex-direction:column;align-items:stretch;">
+        <a class="btn-modal primary" href="https://github.com/gmphub/botnet/actions/workflows/daily.yml" rel="noopener">Workflow runs</a>
+        <a class="btn-modal" href="https://github.com/gmphub/botnet/actions" rel="noopener">All actions</a>
+        <a class="btn-modal" href="https://github.com/gmphub/botnet/blob/main/content/calendar.json" rel="noopener">Calendar (JSON)</a>
+        <a class="btn-modal" href="https://github.com/gmphub/botnet/settings/secrets/actions" rel="noopener">Secrets</a>
+        <a class="btn-modal" href="https://github.com/gmphub/botnet/tree/main/out" rel="noopener">Media folder (out)</a>
+        <a class="btn-modal" href="https://github.com/gmphub/botnet/tree/main/assets" rel="noopener">Assets folder</a>
+      </div>
+    </div>
+  </dialog>
 
   <nav class="navbar" aria-label="Filters">
     <div class="navbar-inner">
@@ -592,6 +790,55 @@
         });
       }
 
+      function openDialog(id){
+        var d = document.getElementById(id);
+        if(d && typeof d.showModal === 'function') d.showModal();
+      }
+      document.getElementById('openRunModal') && document.getElementById('openRunModal').addEventListener('click', function(){ openDialog('runModal'); });
+      document.getElementById('openToolsModal') && document.getElementById('openToolsModal').addEventListener('click', function(){ openDialog('toolsModal'); });
+      document.querySelectorAll('[data-close-modal]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var dlg = b.closest('dialog');
+          if(dlg) dlg.close();
+        });
+      });
+      document.querySelectorAll('dialog.dash-modal').forEach(function(dlg){
+        dlg.addEventListener('click', function(e){
+          if(e.target === dlg) dlg.close();
+        });
+      });
+      (function initRunDraft(){
+        try {
+          var raw = localStorage.getItem('fluencia-run-draft');
+          if(!raw) return;
+          var d = JSON.parse(raw);
+          if(d.scope) document.getElementById('runScope').value = d.scope;
+          if(d.date) document.getElementById('runDate').value = d.date;
+          if(d.lang) document.getElementById('runLang').value = d.lang;
+          if(d.note != null) document.getElementById('runNote').value = d.note;
+          if(Array.isArray(d.channels)){
+            document.querySelectorAll('input[name="ch"]').forEach(function(cb){ cb.checked = d.channels.indexOf(cb.value) >= 0; });
+          }
+        } catch(e){}
+      })();
+      document.getElementById('runForm') && document.getElementById('runForm').addEventListener('submit', function(){
+        var scope = document.getElementById('runScope').value;
+        var date = document.getElementById('runDate').value;
+        var lang = document.getElementById('runLang').value;
+        var note = document.getElementById('runNote').value;
+        var channels = [];
+        document.querySelectorAll('input[name="ch"]:checked').forEach(function(cb){ channels.push(cb.value); });
+        try {
+          localStorage.setItem('fluencia-run-draft', JSON.stringify({scope:scope,date:date,lang:lang,note:note,channels:channels,savedAt: new Date().toISOString()}));
+          var msg = document.getElementById('runDraftMsg');
+          if(msg) msg.textContent = 'Draft saved on this device.';
+          setTimeout(function(){ if(msg) msg.textContent = ''; }, 4000);
+        } catch(e){
+          var msg2 = document.getElementById('runDraftMsg');
+          if(msg2) msg2.textContent = 'Could not save (storage blocked).';
+        }
+      });
+
       const elContent = document.getElementById('content');
       const fWeek = document.getElementById('fWeek');
       const fDay = document.getElementById('fDay');
@@ -637,10 +884,10 @@
         const id = p.id;
         if (p.format === 'reel') {
           const rel = 'out/' + id + '/reel.mp4';
-          return '<div class="card-media reel-media"><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
+          return '<div class="card-media reel-media"><button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
         }
         const rel = 'out/' + id + '/slide_1.jpg';
-        return '<div class="card-media"><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
+        return '<div class="card-media"><button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
       }
       function slidesHtml(p) {
         if (!p.slides || !p.slides.length) return '';
@@ -670,7 +917,11 @@
           const byDay = new Map();
           posts.forEach(function (p) { if (!byDay.has(p.date)) byDay.set(p.date, []); byDay.get(p.date).push(p); });
           Array.from(byDay.keys()).sort().forEach(function (day) {
-            html += '<div class="day-group"><div class="day-label">' + esc(day) + '</div><div class="grid">';
+            const safe = String(day).replace(/[^a-zA-Z0-9_-]/g, '_');
+            html += '<div class="day-group" data-open="false"><button type="button" class="day-toggle" aria-expanded="false" aria-controls="day-' + safe + '">' +
+              '<span>' + esc(day) + '</span><span class="chev" aria-hidden="true">▸</span></button>' +
+              '<button type="button" class="day-launch" data-day="' + esc(day) + '">Launch</button>' +
+              '<div class="grid" id="day-' + safe + '">';
             byDay.get(day).forEach(function (p) {
               const targets = postTargets(p);
               const pubs = publishEntriesForPost(p.id);
@@ -678,12 +929,14 @@
               const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
               const pillHtml = ['instagram','facebook','tiktok'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
               const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
-              html += '<article class="card">' + mediaHtml(p) + '<div class="card-body">' +
+              html += '<article class="card" data-open="false">' + mediaHtml(p) + '<div class="card-body">' +
                 '<div class="card-head"><div class="badges"><span class="badge ' + langCls + '">' + langLabel + '</span><span class="badge format">' + esc(p.format||'—') + '</span><span class="badge ' + (p.approved?'approved':'draft') + '">' + (p.approved?'Approved':'Draft') + '</span></div><time class="date">' + esc(p.date) + '</time></div>' +
                 '<h4 class="card-title">' + esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id) + '</h4>' +
                 '<p class="caption">' + esc(p.caption||'') + '</p>' +
+                '<div class="card-details" id="det-' + safe + '-' + String(p.id).replace(/[^a-zA-Z0-9_-]/g, '_') + '">' +
                 '<div><div class="block-label">Platforms</div><div class="platforms">' + pillHtml + '</div></div>' + slidesHtml(p) +
                 '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag?' · '+esc(p.tag):'') + '</div><div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
+                '</div>' +
                 '</div></article>';
             });
             html += '</div></div>';
@@ -711,24 +964,47 @@
         document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social')==='all'?'true':'false'); });
         render();
       });
+      elContent.addEventListener('click', function(e){
+        var dayBtn = e.target.closest('.day-toggle');
+        if(!dayBtn) return;
+        var group = dayBtn.closest('.day-group');
+        if(!group) return;
+        var open = group.getAttribute('data-open') === 'true';
+        group.setAttribute('data-open', open ? 'false' : 'true');
+        dayBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        dayBtn.querySelector('.chev').textContent = open ? '▾' : '▸';
+      });
+      elContent.addEventListener('click', function(e){
+        if(e.target.closest('.day-launch')) return;
+        var expand = e.target.closest('.card-expand');
+        if(!expand) return;
+        var card = expand.closest('.card');
+        if(!card) return;
+        var open = card.getAttribute('data-open') === 'true';
+        card.setAttribute('data-open', open ? 'false' : 'true');
+        expand.setAttribute('aria-expanded', open ? 'false' : 'true');
+        expand.textContent = open ? '▾' : '▴';
+      });
+      elContent.addEventListener('click', function(e){
+        var launch = e.target.closest('.day-launch');
+        if(!launch) return;
+        var day = launch.getAttribute('data-day');
+        var scopeSel = document.getElementById('runScope');
+        var dateIn = document.getElementById('runDate');
+        if(scopeSel) scopeSel.value = 'day';
+        if(dateIn) dateIn.value = day;
+        openDialog('runModal');
+      });
       async function load(){
         try {
           const [calRes, stRes] = await Promise.all([fetch('../content/calendar.json',{cache:'no-store'}), fetch('../state/published.json',{cache:'no-store'}).catch(function(){return null;})]);
           if(!calRes.ok) throw new Error('calendar.json: '+calRes.status);
           const cal = await calRes.json(); stateMap = {};
           if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
-          elNotice.style.display='none';
           allPosts = (cal.posts||[]).slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
           fillWeekOptions(allPosts); render();
         } catch(err){
           elContent.innerHTML = '<p class="empty">Could not load data. Run a local server from <code>fluencia-social 2</code> and open <code>/dashboard/</code>.</p>';
-        }
-      }
-      load();
-    })();
-  </script>
-</body>
-</html>rderStyle='solid'; elNotice.style.borderColor='var(--warn)'; elContent.innerHTML='';
         }
       }
       load();
