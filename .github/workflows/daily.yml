@@ -1,16 +1,14 @@
 name: daily-post
 on:
   schedule:
-    # Italy: 09:30 Europe/Rome (CET, winter = UTC+1) -> 08:30 UTC
-    - cron: "30 8 * * *"
     # Brazil: 12:00 America/Sao_Paulo (BRT, UTC-3, no nationwide DST now) -> 15:00 UTC
     - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       lang:
-        description: "it or pt"
-        default: "it"
-        required: false
+        description: "pt only for now"
+        default: "pt"
+        required: true
 permissions:
   contents: write
 jobs:
@@ -27,9 +25,8 @@ jobs:
       - name: Publish today's approved post
         run: |
           case "${{ github.event.schedule }}" in
-            "30 8 * * *") L=it ;;
             "0 15 * * *") L=pt ;;
-            *) L="${{ github.event.inputs.lang }}" ;;
+            *) L=pt ;;
           esac
           python publish.py run --lang "$L"
       - name: Save state

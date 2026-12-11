@@ -338,7 +338,8 @@
     .day-launch:hover { border-color: var(--muted); background: var(--surface); }
     .card-details { display: none; flex-direction: column; gap: 0.75rem; }
     .card[data-open="true"] .card-details { display: flex; }
-    .card-media { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: clamp(200px, 35vw, 480px); background: var(--surface2); overflow: hidden; }
+    .card-media { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: clamp(200px, 35vw, 480px); background: var(--surface2); }
+    .card-media.carousel-media { overflow: visible; }
     .card-expand {
       position: static;
       margin-top: auto;
@@ -421,7 +422,87 @@
       position: relative;
       overflow: hidden;
     }
-    .card-media.reel-media { aspect-ratio: 9 / 16; max-height: min(480px, 70vh); }
+    .card-media .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card-media .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(8, 20, 39, 0.68);
+      color: #fff;
+      width: 34px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .carousel-btn:hover { background: rgba(8, 20, 39, 0.85); }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-count {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      background: rgba(8, 20, 39, 0.72);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+    .carousel-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .carousel-dot {
+      pointer-events: auto;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.45);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .carousel-dot[aria-current="true"] { width: 18px; background: #fff; }
+    .card-media.carousel-media .carousel-count { bottom: auto; top: 10px; }
+    .card-media.reel-media { aspect-ratio: 9 / 16; max-height: min(480px, 70vh); overflow: hidden; }
     .card-media img {
       width: 100%;
       height: 100%;
@@ -669,8 +750,6 @@
           <div class="field">
             <label for="runLang">Language</label>
             <select id="runLang" name="lang">
-              <option value="all">All</option>
-              <option value="it">Italian</option>
               <option value="pt">Portuguese</option>
             </select>
           </div>
@@ -717,11 +796,9 @@
   <nav class="navbar" aria-label="Filters">
     <div class="navbar-inner">
       <div class="nav-block">
-        <span class="nav-title">Language</span>
+        <span class="nav-title">Campaign language</span>
         <div class="nav-tabs" role="group" aria-label="Language">
-          <button type="button" class="nav-tab" data-lang="all" aria-pressed="true">All</button>
-          <button type="button" class="nav-tab" data-lang="it" aria-pressed="false">Italian</button>
-          <button type="button" class="nav-tab" data-lang="pt" aria-pressed="false">Portuguese</button>
+          <button type="button" class="nav-tab" data-lang="pt" aria-pressed="true">Portuguese</button>
         </div>
       </div>
       <div class="nav-block">
@@ -752,8 +829,7 @@
 
     <div class="stats" id="stats">
       <div class="stat"><div class="label">Shown</div><div class="value" id="sTotal">—</div></div>
-      <div class="stat it"><div class="label">Italian</div><div class="value" id="sIt">—</div></div>
-      <div class="stat pt"><div class="label">Portuguese</div><div class="value" id="sPt">—</div></div>
+      <div class="stat"><div class="label">Portuguese</div><div class="value" id="sPt">—</div></div>
       <div class="stat"><div class="label">Approved</div><div class="value" id="sApproved">—</div></div>
     </div>
 
@@ -859,7 +935,7 @@
       const fDay = document.getElementById('fDay');
       let allPosts = [];
       let stateMap = {};
-      let filterLang = 'all';
+      let filterLang = 'pt';
       let filterSocial = 'all';
 
       function esc(s) {
@@ -901,8 +977,18 @@
           const rel = 'out/' + id + '/reel.mp4';
           return '<div class="card-media reel-media"><video controls playsinline preload="metadata" src="../' + esc(rel) + '"></video></div>';
         }
-        const rel = 'out/' + id + '/slide_1.jpg';
-        return '<div class="card-media"><img src="../' + esc(rel) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';" /><div class="media-fallback" style="display:none;">No preview<br><a href="../' + esc(rel) + '">Open slide_1.jpg</a></div></div>';
+        const slides = Array.isArray(p.slides) && p.slides.length ? p.slides.length : 5;
+        let html = '<div class="card-media carousel-media" role="region" aria-label="Image carousel"><div class="carousel-track">';
+        for (let i = 0; i < slides; i++) {
+          const rel = 'out/' + id + '/slide_' + (i + 1) + '.jpg';
+          html += '<div class="carousel-slide"><img src="../' + esc(rel) + '" alt="Slide ' + (i + 1) + ' of ' + slides + '" loading="lazy" onerror="this.style.opacity=0;"></div>';
+        }
+        html += '</div><button type="button" class="carousel-btn prev" aria-label="Previous slide">‹</button><button type="button" class="carousel-btn next" aria-label="Next slide">›</button><span class="carousel-count">1 / ' + slides + '</span><div class="carousel-dots">';
+        for (let i = 0; i < slides; i++) {
+          html += '<button type="button" class="carousel-dot" data-index="' + i + '" aria-label="Go to slide ' + (i + 1) + '" aria-current="' + (i === 0 ? 'true' : 'false') + '"></button>';
+        }
+        html += '</div></div>';
+        return html;
       }
       function slidesHtml(p) {
         if (!p.slides || !p.slides.length) return '';
@@ -917,8 +1003,7 @@
       function render() {
         const filtered = allPosts.filter(matchesFilters);
         document.getElementById('sTotal').textContent = filtered.length;
-        document.getElementById('sIt').textContent = filtered.filter(p => p.lang === 'it').length;
-        document.getElementById('sPt').textContent = filtered.filter(p => p.lang === 'pt').length;
+        document.getElementById('sPt').textContent = filtered.length;
         const approved = filtered.filter(p => p.approved).length;
         document.getElementById('sApproved').textContent = approved + ' / ' + filtered.length;
         if (filtered.length === 0) { elContent.innerHTML = '<p class="empty">No posts match these filters.</p>'; return; }
@@ -975,11 +1060,46 @@
       fWeek.addEventListener('change', render);
       fDay.addEventListener('change', render);
       document.getElementById('clearFilters').addEventListener('click', function(){
-        filterLang='all'; filterSocial='all'; fWeek.value='all'; fDay.value='';
-        document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')==='all'?'true':'false'); });
+        filterLang='pt'; filterSocial='all'; fWeek.value='all'; fDay.value='';
+        document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', 'true'); });
         document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social')==='all'?'true':'false'); });
         render();
       });
+      elContent.addEventListener('click', function(e){
+        var dot = e.target.closest('.carousel-dot');
+        if (dot) {
+          var carousel = dot.closest('.carousel-media');
+          var track = carousel && carousel.querySelector('.carousel-track');
+          var idx = parseInt(dot.getAttribute('data-index'), 10) || 0;
+          if (track) track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+          return;
+        }
+        var carouselBtn = e.target.closest('.carousel-btn');
+        if (carouselBtn) {
+          var carousel = carouselBtn.closest('.carousel-media');
+          var track = carousel && carousel.querySelector('.carousel-track');
+          if (track) {
+            var dir = carouselBtn.classList.contains('next') ? 1 : -1;
+            track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+          }
+          return;
+        }
+      });
+      elContent.addEventListener('scroll', function(e){
+        var track = e.target.closest && e.target.closest('.carousel-track');
+        if (!track) return;
+        var carousel = track.closest('.carousel-media');
+        var count = carousel && carousel.querySelector('.carousel-count');
+        if (!count || !track.clientWidth) return;
+        var total = track.children.length;
+        var current = Math.round(track.scrollLeft / track.clientWidth) + 1;
+        current = Math.max(1, Math.min(total, current));
+        count.textContent = current + ' / ' + total;
+        var dots = carousel.querySelectorAll('.carousel-dot');
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].setAttribute('aria-current', i === current - 1 ? 'true' : 'false');
+        }
+      }, true);
       elContent.addEventListener('click', function(e){
         var dayBtn = e.target.closest('.day-toggle');
         if(!dayBtn) return;
@@ -1016,7 +1136,7 @@
           if(!calRes.ok) throw new Error('calendar.json: '+calRes.status);
           const cal = await calRes.json(); stateMap = {};
           if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
-          allPosts = (cal.posts||[]).slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
+          allPosts = (cal.posts||[]).filter(p => p.lang === 'pt').sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
           fillWeekOptions(allPosts); render();
         } catch(err){
           elContent.innerHTML = '<p class="empty">Could not load data. Run a local server from <code>fluencia-social 2</code> and open <code>/dashboard/</code>.</p>';

@@ -27,18 +27,21 @@ REQUIRED_BY_CHANNEL = {
     "facebook": ["FB_PAGE_ID","FB_PAGE_TOKEN"],
     "tiktok": ["TIKTOK_KEY","TIKTOK_SECRET","TIKTOK_REFRESH"],
 }
-def post_channels(posts):
+def post_channels(posts, allowed=None):
     """Return the set of channels needed for the given posts."""
     channels = set()
+    allowed = set(allowed) if allowed else None
     for p in posts:
         targets = ['instagram', 'facebook']
         if p.get("format") == "reel":
             targets.append("tiktok")
+        if allowed is not None:
+            targets = [t for t in targets if t in allowed]
         channels.update(targets)
     return channels
-def check_env(lang, posts=None):
+def check_env(lang, posts=None, allowed=None):
     required = []
-    for ch in post_channels(posts or []):
+    for ch in post_channels(posts or [], allowed):
         required += REQUIRED_BY_CHANNEL[ch]
     required = list(dict.fromkeys(required))  # dedupe, keep order
     missing = [f"{name}_{lang.upper()}" for name in required if not os.environ.get(f"{name}_{lang.upper()}")]
@@ -101,8 +104,9 @@ def main():
     load_env()
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     lang, day, dry = arg("--lang"), arg("--date", datetime.date.today().isoformat()), "--dry-run" in sys.argv
+    only = {x.strip().lower() for x in (arg("--channels", "instagram,facebook,tiktok") or "").split(",") if x.strip()}
     lang_posts = [p for p in cal["posts"] if p["lang"] == lang and p["date"] == day]
-    check_env(lang, lang_posts)
+    check_env(lang, lang_posts, only)
     os.makedirs("state", exist_ok=True)
     done = json.load(open(STATE)) if os.path.exists(STATE) else {}
     failed = False
@@ -110,6 +114,7 @@ def main():
         if p["lang"] != lang or p["date"] != day: continue
         if not p.get("approved"): print(f"skip {p['id']}: not approved"); continue
         for name, fn in (("instagram", instagram), ("facebook", facebook), ("tiktok", tiktok)):
+            if name not in only: continue
             key = f"{p['id']}:{name}"
             if key in done: continue
             if dry: print("DRY", key, media(p)); continue
