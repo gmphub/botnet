@@ -380,6 +380,20 @@
     }
     .card-approve:hover { filter: brightness(1.1); border-color: var(--warn); }
     [data-theme="dark"] .card-approve { background: #fbbf24; color: #121210; border-color: rgba(251,191,36,0.5); box-shadow: 0 2px 8px rgba(251,191,36,0.35); }
+    .card-actions { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; flex-wrap: wrap; }
+    .card-actions .card-approve, .card-actions .card-expand { margin-top: 0; }
+    .card-edit {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .card-edit:hover { background: var(--surface2); border-color: var(--muted); }
     .day-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -769,7 +783,6 @@
           <button type="button" class="nav-tab" data-social="all" aria-pressed="true">All</button>
           <button type="button" class="nav-tab" data-social="instagram" aria-pressed="false">Instagram</button>
           <button type="button" class="nav-tab" data-social="facebook" aria-pressed="false">Facebook</button>
-          <button type="button" class="nav-tab" data-social="tiktok" aria-pressed="false">TikTok</button>
         </div>
       </div>
       <div class="nav-block nav-field">
@@ -799,7 +812,7 @@
     <div id="content"></div>
 
     <footer>
-      <strong>Targets:</strong> Instagram + Facebook for every post; TikTok only when <code>format</code> is <code>reel</code> (draft in bot). Published flags come from <code>state/published.json</code> (<code>postId:platform</code>).
+      <strong>Targets:</strong> Instagram + Facebook for every post. Published flags come from <code>state/published.json</code> (<code>postId:platform</code>).
     </footer>
   </div>
 
@@ -888,9 +901,7 @@
         return 'Week ' + key.replace(/^\d{4}-W/, '') + ' · ' + key.slice(0, 4);
       }
       function postTargets(p) {
-        const t = ['instagram', 'facebook'];
-        if (p.format === 'reel') t.push('tiktok');
-        return t;
+        return ['instagram', 'facebook'];
       }
       function matchesFilters(p) {
         if (filterLang !== 'all' && p.lang !== filterLang) return false;
@@ -957,7 +968,7 @@
               const pubs = publishEntriesForPost(p.id);
               const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
               const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
-              const pillHtml = ['instagram','facebook','tiktok'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
+              const pillHtml = ['instagram','facebook'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
               const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
               html += '<article class="card" data-open="false" data-id="' + esc(p.id) + '">' + mediaHtml(p) + '<div class="card-body">' +
                 '<div class="card-head"><div class="badges"><span class="badge ' + langCls + '">' + langLabel + '</span><span class="badge format">' + esc(p.format||'—') + '</span><span class="badge ' + (p.approved?'approved':'draft') + '">' + (p.approved?'Approved':'Draft') + '</span></div><time class="date">' + esc(p.date) + '</time></div>' +
@@ -968,8 +979,11 @@
                 '<div class="caption-edit"><div class="block-label">Edit caption</div><textarea rows="5">' + esc(p.caption||'') + '</textarea><button type="button" class="btn-modal caption-save" data-id="' + esc(p.id) + '">Save caption</button></div>' +
                 '<div class="foot"><div><code>' + esc(p.id) + '</code>' + (p.tag?' · '+esc(p.tag):'') + '</div><div class="pub-row"><div class="block-label" style="margin-top:0.5rem;">Published</div>' + pubHtml + '</div></div>' +
                 '</div>' +
+                '<div class="card-actions">' +
+                '<button type="button" class="card-edit" data-id="' + esc(p.id) + '">Edit caption</button>' +
                 '<button type="button" class="card-expand" aria-expanded="false" aria-label="Show details">▾</button>' +
                 '<button type="button" class="card-approve" data-id="' + esc(p.id) + '" data-date="' + esc(p.date) + '">' + (p.approved ? 'Remove approval' : 'Approve') + '</button>' +
+                '</div>' +
                 '</div></article>';
             });
             html += '</div></div>';
@@ -1043,6 +1057,19 @@
         dayBtn.querySelector('.chev').textContent = open ? '▾' : '▸';
       });
       elContent.addEventListener('click', function(e){
+        var edit = e.target.closest('.card-edit');
+        if(edit){
+          var card = edit.closest('.card');
+          var expand = card.querySelector('.card-expand');
+          if(card.getAttribute('data-open') !== 'true'){
+            card.setAttribute('data-open', 'true');
+            expand.setAttribute('aria-expanded', 'true');
+            expand.textContent = '▴';
+          }
+          var ta = card.querySelector('.caption-edit textarea');
+          if(ta){ ta.focus(); ta.scrollIntoView({behavior:'smooth', block:'center'}); }
+          return;
+        }
         var expand = e.target.closest('.card-expand');
         if(!expand) return;
         var card = expand.closest('.card');
