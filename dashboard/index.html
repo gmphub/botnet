@@ -212,22 +212,6 @@
     .nav-clear:hover { color: var(--ink); }
 
     /* One action strip */
-    .action-strip {
-      margin: 0 -1.25rem 1.5rem;
-      padding: 0.75rem 1.25rem;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--surface2);
-    }
-    @media (min-width: 640px) { .action-strip { margin-left: -2rem; margin-right: -2rem; padding-left: 2rem; padding-right: 2rem; } }
-    .action-strip-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0.65rem;
-    }
     .strip-btn {
       appearance: none;
       display: inline-flex;
@@ -723,16 +707,11 @@
         <h1>Dashboard</h1>
       </div>
       <div class="head-right">
+        <button type="button" class="strip-btn primary" id="openRunModal">Publish</button>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+        <span class="strip-toast" id="copyToast" aria-live="polite"></span>
       </div>
     </header>
-  </div>
-
-  <div class="action-strip" aria-label="Actions">
-    <div class="action-strip-inner">
-      <button type="button" class="strip-btn primary" id="openRunModal">Publish</button>
-      <span class="strip-toast" id="copyToast" aria-live="polite"></span>
-    </div>
   </div>
 
   <dialog class="dash-modal" id="runModal" aria-labelledby="runModalTitle">
@@ -900,6 +879,11 @@
         if (key === 'unknown') return 'Unknown week';
         return 'Week ' + key.replace(/^\d{4}-W/, '') + ' · ' + key.slice(0, 4);
       }
+      function currentWeekKey() {
+        const now = new Date();
+        const iso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        return isoWeekKey(iso);
+      }
       function postTargets(p) {
         return ['instagram', 'facebook'];
       }
@@ -1006,7 +990,7 @@
       fWeek.addEventListener('change', render);
       fDay.addEventListener('change', render);
       document.getElementById('clearFilters').addEventListener('click', function(){
-        filterLang='pt'; filterSocial='all'; fWeek.value='all'; fDay.value='';
+        filterLang='pt'; filterSocial='all'; fWeek.value=currentWeekKey(); fDay.value='';
         document.querySelectorAll('.nav-tab[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', 'true'); });
         document.querySelectorAll('.nav-tab[data-social]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-social')==='all'?'true':'false'); });
         render();
@@ -1114,7 +1098,7 @@
           const cal = await calRes.json(); stateMap = {};
           if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
           allPosts = (cal.posts||[]).filter(p => p.lang === 'pt').sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
-          fillWeekOptions(allPosts); render();
+          fillWeekOptions(allPosts); fWeek.value = currentWeekKey(); render();
         } catch(err){
           elContent.innerHTML = '<p class="empty">Could not load data. The dashboard server is not running.</p>';
         }
