@@ -176,7 +176,7 @@ def get_reel_layout(post, size):
             "sub_lh": 57.2,
             "item": 40,
             "item_lh": 52.0,
-            "mascot": 300,
+            "mascot": 430,
         },
         {
             "title": 88,
@@ -185,7 +185,7 @@ def get_reel_layout(post, size):
             "sub_lh": 52.0,
             "item": 36,
             "item_lh": 46.8,
-            "mascot": 240,
+            "mascot": 370,
         },
     ]
     measured = []
@@ -221,15 +221,15 @@ def get_reel_layout(post, size):
             slides.append({"title": title, "sub": sub, "items": items})
         measured.append((step, slides, max(heights)))
     step, slides, needed = measured[0]
-    if needed <= 1130:
+    if needed <= 1260:
         panel_h = int(math.ceil(needed / 10.0) * 10)
     else:
         step, slides, needed = measured[1]
-        if needed > 1130:
+        if needed > 1260:
             raise ValueError(
-                f"{post['id']}: content needs {needed:.0f}px; split the reel or trim the copy (limit 1130px)"
+                f"{post['id']}: content needs {needed:.0f}px; split the reel or trim the copy (limit 1260px)"
             )
-        panel_h = 1130
+        panel_h = 1260
     layout = {
         "step": step,
         "slides": slides,
@@ -253,8 +253,8 @@ def draw_reel(post, i, n, slide, size):
     d.rounded_rectangle(
         [px0, py0, px1, panel_bottom],
         radius=48,
-        fill=(107, 173, 248, 255),
-        outline=(255, 255, 255, 60),
+        fill=CARD + (255,),
+        outline=(46, 74, 118),
         width=2,
     )
     left, right = px0 + 56, px1 - 56
