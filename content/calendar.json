@@ -1039,6 +1039,569 @@
       ],
       "tag": "O CURSO",
       "mascot": "dunkey/celebrating-with-trophy"
+    },
+    {
+      "id": "pt-2026-12-17",
+      "lang": "pt",
+      "date": "2026-12-17",
+      "format": "carousel",
+      "approved": false,
+      "caption": "O verbo TO BE significa ser ou estar e é a base do inglês. Salve este resumo e treine em voz alta!",
+      "hashtags": [
+        "#inglês",
+        "#verbotobe",
+        "#gramáticainglesa",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Verbo TO BE: ser e estar",
+          "body": "O verbo mais usado do inglês"
+        },
+        {
+          "title": "I am · You are",
+          "body": "I am Ana.\nYou are my friend."
+        },
+        {
+          "title": "He is · She is · It is",
+          "body": "She is a teacher.\nIt is late."
+        },
+        {
+          "title": "We are · They are",
+          "body": "We are ready.\nThey are here."
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA",
+      "mascot": "dunka/teaching-at-chalkboard"
+    },
+    {
+      "id": "pt-2026-12-18",
+      "lang": "pt",
+      "date": "2026-12-18",
+      "format": "reel",
+      "approved": false,
+      "caption": "CAN é o jeito mais simples de dizer o que você sabe fazer. Repita as frases em voz alta!",
+      "hashtags": [
+        "#inglêsbásico",
+        "#canemInglês",
+        "#inglêsrápido",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Como dizer o que você sabe fazer",
+          "body": ""
+        },
+        {
+          "title": "I can swim.",
+          "body": "Eu sei nadar."
+        },
+        {
+          "title": "She can't drive.",
+          "body": "Ela não sabe dirigir."
+        },
+        {
+          "title": "Can you cook?",
+          "body": "Você sabe cozinhar?"
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA"
+    },
+    {
+      "id": "pt-2026-12-19",
+      "lang": "pt",
+      "date": "2026-12-19",
+      "format": "carousel",
+      "approved": false,
+      "caption": "IN, ON ou AT? Veja qual preposição usar com horas, dias e meses. Salve para consultar depois.",
+      "hashtags": [
+        "#inglês",
+        "#prepositions",
+        "#gramáticainglesa",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "IN, ON ou AT?",
+          "body": "Preposições de tempo"
+        },
+        {
+          "title": "AT: horas",
+          "body": "at 8 o'clock · at noon · at night"
+        },
+        {
+          "title": "ON: dias e datas",
+          "body": "on Monday · on December 25th"
+        },
+        {
+          "title": "IN: meses, anos e partes do dia",
+          "body": "in July · in 2027 · in the morning"
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA",
+      "mascot": "dunkid/looking-through-magnifying-glass"
+    },
+    {
+      "id": "pt-2026-12-20",
+      "lang": "pt",
+      "date": "2026-12-20",
+      "format": "reel",
+      "approved": false,
+      "caption": "Três frases para usar no restaurante em inglês. Salve e treine antes da próxima viagem!",
+      "hashtags": [
+        "#inglêsparaviagem",
+        "#restaurante",
+        "#inglêsrápido",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "No restaurante, em inglês",
+          "body": ""
+        },
+        {
+          "title": "A table for two, please.",
+          "body": "Uma mesa para duas pessoas, por favor."
+        },
+        {
+          "title": "I'd like the chicken, please.",
+          "body": "Eu gostaria do frango, por favor."
+        },
+        {
+          "title": "The check, please.",
+          "body": "A conta, por favor."
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "RESTAURANTE"
+    },
+    {
+      "id": "pt-2026-12-21",
+      "lang": "pt",
+      "date": "2026-12-21",
+      "format": "carousel",
+      "approved": false,
+      "caption": "Como comparar coisas em inglês: palavras curtas com -er, palavras longas com more e os irregulares.",
+      "hashtags": [
+        "#inglês",
+        "#comparativos",
+        "#gramáticainglesa",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Comparativos em inglês",
+          "body": "Maior, menor, melhor"
+        },
+        {
+          "title": "Palavras curtas: -er",
+          "body": "tall → taller\nShe is taller than me."
+        },
+        {
+          "title": "Palavras longas: more",
+          "body": "more expensive\nmore interesting"
+        },
+        {
+          "title": "Irregulares",
+          "body": "good → better\nbad → worse"
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA",
+      "mascot": "dunkey/weighing-luggage"
+    },
+    {
+      "id": "pt-2026-12-22",
+      "lang": "pt",
+      "date": "2026-12-22",
+      "format": "reel",
+      "approved": false,
+      "caption": "Frases úteis para o aeroporto em inglês. Salve antes de viajar!",
+      "hashtags": [
+        "#inglêsparaviagem",
+        "#aeroporto",
+        "#inglêsrápido",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "No aeroporto, em inglês",
+          "body": ""
+        },
+        {
+          "title": "Where is the check-in?",
+          "body": "Onde fica o check-in?"
+        },
+        {
+          "title": "Here is my passport.",
+          "body": "Aqui está meu passaporte."
+        },
+        {
+          "title": "Where is gate 12?",
+          "body": "Onde fica o portão 12?"
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "VIAGEM"
+    },
+    {
+      "id": "pt-2026-12-23",
+      "lang": "pt",
+      "date": "2026-12-23",
+      "format": "carousel",
+      "approved": false,
+      "caption": "Três frases para a recepção do hotel em inglês. Salve para sua próxima viagem.",
+      "hashtags": [
+        "#inglêsparaviagem",
+        "#hotel",
+        "#inglêsbásico",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "No hotel, em inglês",
+          "body": "Frases para a recepção"
+        },
+        {
+          "title": "I have a reservation.",
+          "body": "Eu tenho uma reserva."
+        },
+        {
+          "title": "What time is check-out?",
+          "body": "A que horas é o check-out?"
+        },
+        {
+          "title": "Is breakfast included?",
+          "body": "O café da manhã está incluído?"
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "VIAGEM",
+      "mascot": "dunka/welcoming-with-open-door"
+    },
+    {
+      "id": "pt-2026-12-24",
+      "lang": "pt",
+      "date": "2026-12-24",
+      "format": "reel",
+      "approved": false,
+      "caption": "Como desejar uma boa véspera de Natal em inglês. Envie para alguém hoje!",
+      "hashtags": [
+        "#natal",
+        "#christmaseve",
+        "#inglêsparanatal",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Véspera de Natal em inglês",
+          "body": ""
+        },
+        {
+          "title": "Merry Christmas Eve!",
+          "body": "Feliz véspera de Natal!"
+        },
+        {
+          "title": "Have a wonderful evening!",
+          "body": "Tenha uma noite maravilhosa!"
+        },
+        {
+          "title": "Enjoy the time with your family.",
+          "body": "Aproveite o tempo com sua família."
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "NATAL"
+    },
+    {
+      "id": "pt-2026-12-25",
+      "lang": "pt",
+      "date": "2026-12-25",
+      "format": "carousel",
+      "approved": false,
+      "caption": "Feliz Natal! Obrigado por aprender inglês com a gente. Veja como agradecer em inglês.",
+      "hashtags": [
+        "#natal",
+        "#merrychristmas",
+        "#inglêsbásico",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Merry Christmas!",
+          "body": "Feliz Natal!"
+        },
+        {
+          "title": "Thank you",
+          "body": "Obrigado por aprender inglês com a gente."
+        },
+        {
+          "title": "Thank you so much!",
+          "body": "Muito obrigado! Use quando alguém ajudar você."
+        },
+        {
+          "title": "You're welcome.",
+          "body": "De nada. A resposta mais comum."
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "NATAL",
+      "mascot": "dunka/delivering-a-wrapped-gift"
+    },
+    {
+      "id": "pt-2026-12-26",
+      "lang": "pt",
+      "date": "2026-12-26",
+      "format": "reel",
+      "approved": false,
+      "caption": "Você sabe o que é Boxing Day? Conheça esse dia no Reino Unido.",
+      "hashtags": [
+        "#boxingday",
+        "#culturabritânica",
+        "#inglêsecultura",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "O que é Boxing Day?",
+          "body": ""
+        },
+        {
+          "title": "26 de dezembro",
+          "body": "Feriado no Reino Unido, um dia depois do Natal."
+        },
+        {
+          "title": "Promoções",
+          "body": "Muitas lojas fazem liquidações: the Boxing Day sales."
+        },
+        {
+          "title": "Futebol",
+          "body": "Tradicionalmente há jogos de futebol nesse dia."
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Cultura e inglês no curso. fluencia.it"
+        }
+      ],
+      "tag": "CULTURA"
+    },
+    {
+      "id": "pt-2026-12-27",
+      "lang": "pt",
+      "date": "2026-12-27",
+      "format": "carousel",
+      "approved": false,
+      "caption": "GOING TO ou WILL? Plano já feito ou decisão na hora. Salve esta dica.",
+      "hashtags": [
+        "#inglês",
+        "#goingto",
+        "#gramáticainglesa",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Planos em inglês",
+          "body": "going to ou will?"
+        },
+        {
+          "title": "going to: planos",
+          "body": "I'm going to travel in January."
+        },
+        {
+          "title": "will: decisões na hora",
+          "body": "It's cold. I'll close the window."
+        },
+        {
+          "title": "Dica",
+          "body": "Plano já feito: going to.\nDecisão agora: will."
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA",
+      "mascot": "dunka/checking-travel-map"
+    },
+    {
+      "id": "pt-2026-12-28",
+      "lang": "pt",
+      "date": "2026-12-28",
+      "format": "reel",
+      "approved": false,
+      "caption": "Três verbos irregulares no passado para decorar. Repita em voz alta!",
+      "hashtags": [
+        "#inglêsbásico",
+        "#verbosirregulares",
+        "#inglêsrápido",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Verbos irregulares no passado",
+          "body": ""
+        },
+        {
+          "title": "go → went",
+          "body": "I went to the beach."
+        },
+        {
+          "title": "eat → ate",
+          "body": "She ate pizza."
+        },
+        {
+          "title": "see → saw",
+          "body": "We saw a movie."
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "GRAMÁTICA"
+    },
+    {
+      "id": "pt-2026-12-29",
+      "lang": "pt",
+      "date": "2026-12-29",
+      "format": "carousel",
+      "approved": false,
+      "caption": "Três frases para praticar no seu primeiro mês de inglês. Qual você quer treinar hoje?",
+      "hashtags": [
+        "#cursodeinglês",
+        "#inglêsparainiciantes",
+        "#aprenderinglês",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "3 coisas para dizer no primeiro mês",
+          "body": "Treine uma de cada vez"
+        },
+        {
+          "title": "1. Apresentar-se",
+          "body": "Hi, I'm Ana.\nNice to meet you."
+        },
+        {
+          "title": "2. Pedir algo",
+          "body": "Can I get a coffee, please?"
+        },
+        {
+          "title": "3. Pedir informação",
+          "body": "Where is the bus stop?"
+        },
+        {
+          "title": "Pratique no curso",
+          "body": "Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "O CURSO",
+      "mascot": "dunkey/celebrating-with-trophy"
+    },
+    {
+      "id": "pt-2026-12-30",
+      "lang": "pt",
+      "date": "2026-12-30",
+      "format": "reel",
+      "approved": false,
+      "caption": "Como se despedir do ano em inglês. Envie para quem vai passar a virada com você!",
+      "hashtags": [
+        "#anonovo",
+        "#newyearseve",
+        "#inglêsparaanonovo",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Réveillon em inglês",
+          "body": ""
+        },
+        {
+          "title": "Happy New Year!",
+          "body": "Feliz Ano Novo!"
+        },
+        {
+          "title": "Cheers!",
+          "body": "Saúde! Usado no brinde."
+        },
+        {
+          "title": "Best wishes for the new year.",
+          "body": "Os melhores votos para o novo ano."
+        },
+        {
+          "title": "Aprenda mais",
+          "body": "Curso Inglês para Iniciantes. fluencia.it"
+        }
+      ],
+      "tag": "ANO NOVO"
+    },
+    {
+      "id": "pt-2026-12-31",
+      "lang": "pt",
+      "date": "2026-12-31",
+      "format": "carousel",
+      "approved": false,
+      "caption": "Happy New Year! Que 2027 seja o ano de falar inglês. Link na bio.",
+      "hashtags": [
+        "#anonovo",
+        "#happynewyear",
+        "#metasde2027",
+        "#fluencia"
+      ],
+      "slides": [
+        {
+          "title": "Happy New Year!",
+          "body": "Feliz Ano Novo!"
+        },
+        {
+          "title": "New year, new goals",
+          "body": "Ano novo, novas metas."
+        },
+        {
+          "title": "My goal is to speak English.",
+          "body": "Minha meta é falar inglês."
+        },
+        {
+          "title": "Comece em janeiro",
+          "body": "Curso Inglês para Iniciantes."
+        },
+        {
+          "title": "Comece hoje",
+          "body": "71 módulos, acesso vitalício. fluencia.it"
+        }
+      ],
+      "tag": "ANO NOVO",
+      "mascot": "dunkey/ringing-handbell"
     }
   ]
 }
