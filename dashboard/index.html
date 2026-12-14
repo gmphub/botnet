@@ -705,6 +705,7 @@
         <h1>Dashboard</h1>
       </div>
       <div class="head-right">
+        <button type="button" class="strip-btn" id="openHistory">History</button>
         <button type="button" class="strip-btn primary" id="openRunModal">Publish</button>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
         <span class="strip-toast" id="copyToast" aria-live="polite"></span>
@@ -718,7 +719,7 @@
       <button type="button" class="modal-close" aria-label="Close" data-close-modal>&times;</button>
     </div>
     <div class="modal-body">
-      <p class="hint">Only approved posts go out. Posts already published are skipped.</p>
+      <p class="hint">Only approved posts go out. Posts already published are skipped. Approved posts also publish automatically at the best times (Brazil time): Facebook at midday, Instagram in the afternoon.</p>
       <form id="runForm" onsubmit="return false;">
         <div class="field-row">
           <div class="field">
@@ -788,6 +789,18 @@
     <p class="section-title">Campaigns by week</p>
     <div id="content"></div>
 
+    <div id="historyView" hidden>
+      <div class="stats">
+        <div class="stat"><div class="label">Published</div><div class="value" id="hTotal">—</div></div>
+        <div class="stat"><div class="label">Instagram</div><div class="value" id="hIg">—</div></div>
+        <div class="stat"><div class="label">Facebook</div><div class="value" id="hFb">—</div></div>
+        <div class="stat"><div class="label">This week</div><div class="value" id="hWeek">—</div></div>
+      </div>
+      <p class="section-title">Published posts</p>
+      <div id="hByWeek" class="modal-note" style="margin-bottom:1rem;"></div>
+      <div id="historyList"></div>
+    </div>
+
     <footer>
       <strong>Targets:</strong> Instagram + Facebook for every post. Published flags come from <code>state/published.json</code> (<code>postId:platform</code>).
     </footer>
@@ -821,11 +834,16 @@
         } catch(e){ return {ok:false, message:'The dashboard server is not running.'}; }
       }
 
+      function todayIso(){
+        const now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      }
       function openDialog(id){
         var d = document.getElementById(id);
         if(d && typeof d.showModal === 'function') d.showModal();
       }
-      document.getElementById('openRunModal') && document.getElementById('openRunModal').addEventListener('click', function(){ openDialog('runModal'); });
+      document.getElementById('runDate').value = todayIso();
+      document.getElementById('openRunModal') && document.getElementById('openRunModal').addEventListener('click', function(){ document.getElementById('runDate').value = todayIso(); openDialog('runModal'); });
       document.querySelectorAll('[data-close-modal]').forEach(function(b){
         b.addEventListener('click', function(){
           var dlg = b.closest('dialog');
@@ -1108,6 +1126,100 @@
         g.setAttribute('data-open','true');
         var t = g.querySelector('.day-toggle'); t.setAttribute('aria-expanded','true'); t.querySelector('.chev').textContent = '▾';
       }
+      // ---- History / basic analytics (from state/published.json) ----
+      function parseTs(ts){
+        const s = String(ts);
+        const hasTz = /([zZ]|[+-]\d{2}:?\d{2})$/.test(s);
+        return new Date(hasTz ? s : s + 'Z');
+      }
+      function fmtTsBRT(ts){
+        const d = parseTs(ts);
+        if (isNaN(d)) return String(ts);
+        try {
+          return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+        } catch(e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
+      }
+      function brtDateStr(ts){
+        const d = parseTs(ts);
+        if (isNaN(d)) return null;
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+        } catch(e) { return d.toISOString().slice(0, 10); }
+      }
+      let showHistory = false;
+      function renderHistory(){
+        const entries = Object.keys(stateMap).map(function(k){
+          const i = k.lastIndexOf(':');
+          return { postId: k.slice(0, i), platform: k.slice(i + 1), ts: stateMap[k] };
+        }).sort(function(a, b){ return String(b.ts).localeCompare(String(a.ts)); });
+        const cw = currentWeekKey();
+        const byWeek = {};
+        let thisWeek = 0;
+        entries.forEach(function(e){
+          const d = brtDateStr(e.ts);
+          if (!d) return;
+          const wk = isoWeekKey(d);
+          byWeek[wk] = (byWeek[wk] || 0) + 1;
+          if (wk === cw) thisWeek++;
+        });
+        document.getElementById('hTotal').textContent = entries.length;
+        document.getElementById('hIg').textContent = entries.filter(function(e){ return e.platform === 'instagram'; }).length;
+        document.getElementById('hFb').textContent = entries.filter(function(e){ return e.platform === 'facebook'; }).length;
+        document.getElementById('hWeek').textContent = thisWeek;
+        document.getElementById('hByWeek').textContent = Object.keys(byWeek).sort().map(function(wk){
+          return weekLabel(wk) + ' — ' + byWeek[wk] + (byWeek[wk] === 1 ? ' post' : ' posts');
+        }).join('  ·  ') || 'Nothing published yet.';
+        const list = document.getElementById('historyList');
+        if (!entries.length) { list.innerHTML = '<p class="empty">Nothing published yet.</p>'; return; }
+        let html = '';
+        entries.forEach(function(e){
+          const p = allPosts.find(function(x){ return x.id === e.postId; });
+          const title = p && p.slides && p.slides[0] ? p.slides[0].title : e.postId;
+          html += '<article class="card" style="margin-bottom:1rem;"><div class="card-body">'
+            + '<div class="card-head"><div class="badges"><span class="badge format">' + esc(e.platform) + '</span>'
+            + (p && p.format ? '<span class="badge format">' + esc(p.format) + '</span>' : '')
+            + '</div><time class="date">' + esc(fmtTsBRT(e.ts)) + ' BRT</time></div>'
+            + '<h4 class="card-title">' + esc(title) + '</h4>'
+            + (p && p.caption ? '<p class="caption">' + esc(p.caption) + '</p>' : '')
+            + '<p class="caption hist-analytics" data-analytics="' + esc(e.postId + ':' + e.platform) + '">Numbers not loaded yet</p>'
+            + '</div></article>';
+        });
+        list.innerHTML = html;
+      }
+      function loadAnalytics(){
+        document.querySelectorAll('[data-analytics]').forEach(function(el){ el.textContent = 'Loading numbers…'; });
+        fetch('/api/analytics', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(data){
+          document.querySelectorAll('[data-analytics]').forEach(function(el){
+            const e = data && data.ok && data.entries ? data.entries[el.getAttribute('data-analytics')] : null;
+            if (!e || e.unavailable) { el.textContent = 'Numbers unavailable'; return; }
+            const parts = [];
+            if (e.likes != null) parts.push(e.likes + (e.likes === 1 ? ' like' : ' likes'));
+            if (e.comments != null) parts.push(e.comments + (e.comments === 1 ? ' comment' : ' comments'));
+            if (e.saves != null) parts.push(e.saves + (e.saves === 1 ? ' save' : ' saves'));
+            if (e.reach != null) parts.push(e.reach + ' reach');
+            if (e.shares != null) parts.push(e.shares + (e.shares === 1 ? ' share' : ' shares'));
+            el.textContent = parts.join(' · ') || 'Numbers unavailable';
+            if (e.permalink) {
+              const a = document.createElement('a');
+              a.href = e.permalink; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open post';
+              el.appendChild(document.createTextNode(' · ')); el.appendChild(a);
+            }
+          });
+        }).catch(function(){
+          document.querySelectorAll('[data-analytics]').forEach(function(el){ el.textContent = 'Numbers unavailable'; });
+        });
+      }
+      function setView(hist){
+        showHistory = hist;
+        [document.querySelector('.navbar'), document.getElementById('stats'), document.querySelector('.section-title'), elContent].forEach(function(el){
+          if (el) el.style.display = hist ? 'none' : '';
+        });
+        document.getElementById('historyView').hidden = !hist;
+        document.getElementById('openHistory').textContent = hist ? 'Campaigns' : 'History';
+        if (hist) { renderHistory(); loadAnalytics(); }
+        window.scrollTo({ top: 0 });
+      }
+      document.getElementById('openHistory').addEventListener('click', function(){ setView(!showHistory); });
       async function load(){
         try {
           const [calRes, stRes] = await Promise.all([fetch('../content/calendar.json',{cache:'no-store'}), fetch('../state/published.json',{cache:'no-store'}).catch(function(){return null;})]);
@@ -1115,7 +1227,7 @@
           const cal = await calRes.json(); stateMap = {};
           if(stRes && stRes.ok){ try{ stateMap = await stRes.json(); }catch(e){ stateMap={}; } }
           allPosts = (cal.posts||[]).filter(p => p.lang === 'pt').sort(function(a,b){ return a.date.localeCompare(b.date)||a.lang.localeCompare(b.lang); });
-          fillWeekOptions(allPosts); fWeek.value = currentWeekKey(); render();
+          fillWeekOptions(allPosts); fWeek.value = currentWeekKey(); render(); renderHistory();
         } catch(err){
           elContent.innerHTML = '<p class="empty">Could not load data. The dashboard server is not running.</p>';
         }
