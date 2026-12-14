@@ -52,14 +52,23 @@ returns error #10 and the page shows likes/comments from the basic media fields.
 
 ## Remaining blockers before Submit
 
-- [ ] Deploy `privacy.html` (prepared in gmpFluencia repo) to fluencia.it with
-      the near-25/12 Plesk batch, then set Privacy Policy URL =
-      `https://fluencia.it/privacy.html` in App Settings → Basic.
-- [ ] App category (Education) in App Settings → Basic.
-- [ ] Business verification (Verifica section) if prompted.
-- [ ] Record screencast per shot list; upload in "Instructions for the reviewer".
-- [ ] Fill Permitted use / Data handling sections with the draft text above.
-- [ ] Final **Submit for review** click (owner confirms).
+- [x] `privacy.html` deployed to fluencia.it (200 OK, 2026-12-14); Privacy
+      Policy URL and Data Deletion URL set to `https://fluencia.it/privacy.html`.
+- [x] App category set to Education (Istruzione) in App Settings → Basic.
+- [x] Web platform added (`https://fluencia.it/`) — required before the
+      Reviewer Instructions section unlocks.
+- [x] Permitted use section saved: description + compliance checkbox +
+      screencast uploaded (32s, cut from dashboard screenshots).
+- [x] Data handling section saved: processor GitHub, Inc. (cloud/IT services,
+      United States); controller Gian Mario Pintus (Fluencia - gmp Academy),
+      country Italia; no government requests in last 12 months.
+- [x] Reviewer instructions section saved: access instructions text +
+      "No" to Facebook Login on the public website. (Optional supporting-docs
+      upload skipped — the required screencast is in Permitted use.)
+- [ ] **Business verification** (Verifica section): portfolio "Fluencia" is
+      linked but **not verified**. Owner-only: complete verification in Meta
+      Business Suite → Security Center with business details/documents.
+- [ ] Final **Submit for review** click (enabled once verification passes).
 
 Notes: `instagram_manage_insights` was the only permission left in the draft
 submission; all auto-suggested extras (ads, messages, comments, events,
