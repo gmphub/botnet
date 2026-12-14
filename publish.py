@@ -240,6 +240,17 @@ def main():
     }
     lang_posts = [p for p in cal["posts"] if p["lang"] == lang and p["date"] == day]
     check_env(lang, lang_posts, only)
+    if lang == "pt":
+        extra = []
+        if "instagram" in only:
+            extra += ["IG_USER_ID_IT", "IG_TOKEN_IT"]
+        if "facebook" in only:
+            extra += ["FB_PAGE_ID_IT", "FB_PAGE_TOKEN_IT"]
+        missing_extra = [n for n in extra if not os.environ.get(n)]
+        if missing_extra:
+            raise SystemExit(
+                "Missing env vars for fluencia.it: " + ", ".join(missing_extra)
+            )
     os.makedirs("state", exist_ok=True)
     done = json.load(open(STATE)) if os.path.exists(STATE) else {}
     ids = (
@@ -254,12 +265,15 @@ def main():
         if not p.get("approved"):
             print(f"skip {p['id']}: not approved")
             continue
-        for name, fn in (
-            ("instagram", instagram),
-            ("facebook", facebook),
-            ("tiktok", tiktok),
-        ):
-            if name not in only:
+        targets = [("instagram", instagram, lang), ("facebook", facebook, lang)]
+        if lang == "pt":
+            targets += [
+                ("instagram-fluencia", instagram, "it"),
+                ("facebook-fluencia", facebook, "it"),
+            ]
+        targets.append(("tiktok", tiktok, lang))
+        for name, fn, tlang in targets:
+            if name not in only and name.split("-")[0] not in only:
                 continue
             key = f"{p['id']}:{name}"
             if key in done:
@@ -268,7 +282,7 @@ def main():
                 print("DRY", key, media(p))
                 continue
             try:
-                res = fn(p, lang)
+                res = fn(p, tlang)
             except Exception as e:
                 print("FAIL", key, e)
                 failed = True

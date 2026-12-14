@@ -930,6 +930,11 @@
         if (filterSocial !== 'all' && !postTargets(p).includes(filterSocial)) return false;
         return true;
       }
+      function prettyPlatform(x) {
+        if (x === 'instagram-fluencia') return 'instagram · fluencia.it';
+        if (x === 'facebook-fluencia') return 'facebook · fluencia.it';
+        return x;
+      }
       function publishEntriesForPost(postId) {
         return Object.keys(stateMap).filter(k => k.startsWith(postId + ':')).map(k => k.split(':').slice(1).join(':'));
       }
@@ -989,7 +994,7 @@
               const langCls = p.lang === 'it' ? 'lang-it' : 'lang-pt';
               const langLabel = p.lang === 'it' ? 'Italian' : 'Portuguese';
               const pillHtml = ['instagram','facebook'].map(function (name) { return '<span class="pill' + (targets.includes(name)?'':' off') + '">' + name + '</span>'; }).join('');
-              const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
+              const pubHtml = pubs.length ? '<ul>' + pubs.map(function(x){return '<li>'+esc(prettyPlatform(x))+'</li>';}).join('') + '</ul>' : '<ul><li class="none">No publish records</li></ul>';
               html += '<article class="card" data-open="false" data-id="' + esc(p.id) + '">' + mediaHtml(p) + '<div class="card-body">' +
                 '<div class="card-head"><div class="badges"><span class="badge ' + langCls + '">' + langLabel + '</span><span class="badge format">' + esc(p.format||'—') + '</span><span class="badge ' + (p.approved?'approved':'draft') + '">' + (p.approved?'Approved':'Draft') + '</span></div><time class="date" datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + '</time></div>' +
                 '<h4 class="card-title">' + esc((p.slides && p.slides[0] && p.slides[0].title) ? p.slides[0].title : p.id) + '</h4>' +
@@ -1164,8 +1169,8 @@
           if (wk === cw) thisWeek++;
         });
         document.getElementById('hTotal').textContent = entries.length;
-        document.getElementById('hIg').textContent = entries.filter(function(e){ return e.platform === 'instagram'; }).length;
-        document.getElementById('hFb').textContent = entries.filter(function(e){ return e.platform === 'facebook'; }).length;
+        document.getElementById('hIg').textContent = entries.filter(function(e){ return e.platform.startsWith('instagram'); }).length;
+        document.getElementById('hFb').textContent = entries.filter(function(e){ return e.platform.startsWith('facebook'); }).length;
         document.getElementById('hWeek').textContent = thisWeek;
         document.getElementById('hByWeek').textContent = Object.keys(byWeek).sort().map(function(wk){
           return weekLabel(wk) + ' — ' + byWeek[wk] + (byWeek[wk] === 1 ? ' post' : ' posts');
@@ -1177,7 +1182,7 @@
           const p = allPosts.find(function(x){ return x.id === e.postId; });
           const title = p && p.slides && p.slides[0] ? p.slides[0].title : e.postId;
           html += '<article class="card" style="margin-bottom:1rem;"><div class="card-body">'
-            + '<div class="card-head"><div class="badges"><span class="badge format">' + esc(e.platform) + '</span>'
+            + '<div class="card-head"><div class="badges"><span class="badge format">' + esc(prettyPlatform(e.platform)) + '</span>'
             + (p && p.format ? '<span class="badge format">' + esc(p.format) + '</span>' : '')
             + '</div><time class="date">' + esc(fmtTsBRT(e.ts)) + ' BRT</time></div>'
             + '<h4 class="card-title">' + esc(title) + '</h4>'

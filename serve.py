@@ -128,7 +128,8 @@ def scheduler_tick():
         for p in cal["posts"]:
             if p["lang"] != "pt" or p["date"] != today or not p.get("approved"):
                 continue
-            if (p["id"] + ":" + channel) in published or not _media_ready(p):
+            keys = [p["id"] + ":" + channel, p["id"] + ":" + channel + "-fluencia"]
+            if all(k in published for k in keys) or not _media_ready(p):
                 continue
             print(
                 f"schedule: publishing {p['id']} to {channel} (slot {hour:02d}:{minute:02d} BRT)",
@@ -199,9 +200,18 @@ def _parse_ts(s):
 def analytics_data():
     env = _load_dotenv()
     base = "https://graph.facebook.com/" + env.get("GRAPH_VERSION", "v21.0")
-    ig_id, ig_tok = env.get("IG_USER_ID_PT", ""), env.get("IG_TOKEN_PT", "")
-    fb_tok = env.get("FB_PAGE_TOKEN_PT", "")
-    if not ig_tok or not fb_tok:
+    ig_accounts = {
+        "instagram": (env.get("IG_USER_ID_PT", ""), env.get("IG_TOKEN_PT", "")),
+        "instagram-fluencia": (
+            env.get("IG_USER_ID_IT", ""),
+            env.get("IG_TOKEN_IT", ""),
+        ),
+    }
+    fb_toks = {
+        "facebook": env.get("FB_PAGE_TOKEN_PT", ""),
+        "facebook-fluencia": env.get("FB_PAGE_TOKEN_IT", ""),
+    }
+    if not ig_accounts["instagram"][1] or not fb_toks["facebook"]:
         return {"ok": False, "message": "Meta connection not set up on this server."}
     try:
         published = json.load(open("state/published.json", encoding="utf-8"))
@@ -211,34 +221,40 @@ def analytics_data():
         media_ids = json.load(open("state/media_ids.json", encoding="utf-8"))
     except Exception:
         media_ids = {}
-    ig_media = []
-    if ig_id:
-        url = (
-            base
-            + f"/{ig_id}/media?"
-            + urllib.parse.urlencode(
-                {
-                    "fields": "id,caption,timestamp,permalink,like_count,comments_count,media_type",
-                    "limit": 100,
-                    "access_token": ig_tok,
-                }
-            )
-        )
-        for _ in range(3):
-            page = _graph(url)
-            ig_media += page.get("data", [])
-            url = (page.get("paging") or {}).get("next")
-            if not url:
-                break
+    ig_media_by_platform = {}
+    for plat, (uid, tok) in ig_accounts.items():
+        lst = []
+        if uid and tok:
+            try:
+                url = (
+                    base
+                    + f"/{uid}/media?"
+                    + urllib.parse.urlencode(
+                        {
+                            "fields": "id,caption,timestamp,permalink,like_count,comments_count,media_type",
+                            "limit": 100,
+                            "access_token": tok,
+                        }
+                    )
+                )
+                for _ in range(3):
+                    page = _graph(url)
+                    lst += page.get("data", [])
+                    url = (page.get("paging") or {}).get("next")
+                    if not url:
+                        break
+            except Exception:
+                lst = []
+        ig_media_by_platform[plat] = lst
     out = {}
     for key, ts_str in published.items():
         post_id, _, platform = key.rpartition(":")
         published_dt = _parse_ts(ts_str)
         if published_dt is not None and published_dt.tzinfo is None:
             published_dt = published_dt.replace(tzinfo=datetime.timezone.utc)
-        if platform == "instagram":
+        if platform in ig_media_by_platform:
             best, best_diff = None, None
-            for m in ig_media:
+            for m in ig_media_by_platform[platform]:
                 mt = _parse_ts(m.get("timestamp", ""))
                 if mt is None or published_dt is None:
                     continue
@@ -258,7 +274,7 @@ def analytics_data():
                 }
             else:
                 out[key] = {"unavailable": True}
-        elif platform == "facebook":
+        elif platform in fb_toks:
             oid = (media_ids.get(key) or {}).get("id")
             if not oid:
                 out[key] = {"unavailable": True}
@@ -269,7 +285,7 @@ def analytics_data():
                     "/" + str(oid),
                     {
                         "fields": "permalink,reactions.summary(true),comments.summary(true),shares",
-                        "access_token": fb_tok,
+                        "access_token": fb_toks[platform],
                     },
                 )
                 entry = {
@@ -290,7 +306,7 @@ def analytics_data():
                         "/" + str(oid) + "/insights",
                         {
                             "metric": "post_impressions_unique,post_engaged_users",
-                            "access_token": fb_tok,
+                            "access_token": fb_toks[platform],
                         },
                     )
                     vals = {
