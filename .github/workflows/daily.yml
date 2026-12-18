@@ -2,15 +2,25 @@ name: daily-post
 on:
   schedule:
     # Best-time slots in Brazil time (America/Sao_Paulo, UTC-3, no DST).
-    # Facebook: midday. Instagram: afternoon (per weekday, Sun midday).
-    # Cron runs in UTC; schedule strings select the channel in the publish step.
-    - cron: "0 15 * * 0-5"  # FB Sun-Fri 12:00 BRT
-    - cron: "0 14 * * 6"    # Sat 11:00 BRT, both channels
-    - cron: "0 15 * * 0"    # IG Sun 12:00 BRT
-    - cron: "0 18 * * 1,2"  # IG Mon/Tue 15:00 BRT
-    - cron: "0 20 * * 3"    # IG Wed 17:00 BRT
-    - cron: "0 16 * * 4"    # IG Thu 13:00 BRT
-    - cron: "0 19 * * 5"    # IG Fri 16:00 BRT
+    # Order: Fluencia accounts first, gmp_professorparticular 30 min later.
+    # Facebook fluencia: Sun-Fri 12:00 BRT = 15:00 UTC; Sat 11:00 BRT = 14:00 UTC
+    - cron: "0 15 * * 0-5"
+    - cron: "0 14 * * 6"
+    # Facebook gmp: +30 min
+    - cron: "30 15 * * 0-5"
+    - cron: "30 14 * * 6"
+    # Instagram fluencia: Sun 12:00, Mon/Tue 15:00, Wed 17:00, Thu 13:00, Fri 16:00, Sat 11:00 BRT
+    - cron: "0 15 * * 0"
+    - cron: "0 18 * * 1,2"
+    - cron: "0 20 * * 3"
+    - cron: "0 16 * * 4"
+    - cron: "0 19 * * 5"
+    # Instagram gmp: fluencia slot + 30 min (Sat IG included in the 14:30 run)
+    - cron: "30 15 * * 0"
+    - cron: "30 18 * * 1,2"
+    - cron: "30 20 * * 3"
+    - cron: "30 16 * * 4"
+    - cron: "30 19 * * 5"
   workflow_dispatch:
     inputs:
       lang:
@@ -18,7 +28,7 @@ on:
         default: "pt"
         required: true
       channels:
-        description: "Manual run channels"
+        description: "Manual run channels (e.g. instagram,facebook or instagram-fluencia)"
         default: "instagram,facebook"
         required: false
 permissions:
@@ -43,13 +53,20 @@ jobs:
           INPUT_CHANNELS: ${{ inputs.channels }}
         run: |
           case "$SCHEDULE" in
-            "0 15 * * 0-5") CH=facebook ;;
-            "0 14 * * 6") CH=instagram,facebook ;;
-            "0 15 * * 0") CH=instagram ;;
-            "0 18 * * 1,2") CH=instagram ;;
-            "0 20 * * 3") CH=instagram ;;
-            "0 16 * * 4") CH=instagram ;;
-            "0 19 * * 5") CH=instagram ;;
+            "0 15 * * 0-5") CH=facebook-fluencia ;;
+            "0 14 * * 6") CH=instagram-fluencia,facebook-fluencia ;;
+            "30 15 * * 0-5") CH=facebook-pt ;;
+            "30 14 * * 6") CH=instagram-pt,facebook-pt ;;
+            "0 15 * * 0") CH=instagram-fluencia ;;
+            "0 18 * * 1,2") CH=instagram-fluencia ;;
+            "0 20 * * 3") CH=instagram-fluencia ;;
+            "0 16 * * 4") CH=instagram-fluencia ;;
+            "0 19 * * 5") CH=instagram-fluencia ;;
+            "30 15 * * 0") CH=instagram-pt ;;
+            "30 18 * * 1,2") CH=instagram-pt ;;
+            "30 20 * * 3") CH=instagram-pt ;;
+            "30 16 * * 4") CH=instagram-pt ;;
+            "30 19 * * 5") CH=instagram-pt ;;
             *) CH="${INPUT_CHANNELS:-instagram,facebook}" ;;
           esac
           python publish.py run --lang pt --date "$(TZ=America/Sao_Paulo date +%F)" --channels "$CH"

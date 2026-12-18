@@ -122,29 +122,34 @@ def scheduler_tick():
     cal = load_cal()
     for channel, by_weekday in SLOTS.items():
         hour, minute = by_weekday[now.weekday()]
-        slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-        if now < slot:
-            continue
-        for p in cal["posts"]:
-            if p["lang"] != "pt" or p["date"] != today or not p.get("approved"):
+        base_slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        # Fluencia accounts first, gmp_professorparticular 30 minutes later.
+        for suffix, offset_min in (("-fluencia", 0), ("-pt", 30)):
+            slot = base_slot + datetime.timedelta(minutes=offset_min)
+            if now < slot:
                 continue
-            keys = [p["id"] + ":" + channel, p["id"] + ":" + channel + "-fluencia"]
-            if all(k in published for k in keys) or not _media_ready(p):
-                continue
-            print(
-                f"schedule: publishing {p['id']} to {channel} (slot {hour:02d}:{minute:02d} BRT)",
-                flush=True,
-            )
-            with LOCK:
-                fresh = find_post(load_cal(), p["id"])
-                if not fresh or not fresh.get("approved"):
+            token = channel + suffix
+            for p in cal["posts"]:
+                if p["lang"] != "pt" or p["date"] != today or not p.get("approved"):
                     continue
-                res = do_publish(today, "pt", [channel], False)
-            print(f"schedule: {p['id']} {channel} -> {res}", flush=True)
-            try:
-                published = json.load(open("state/published.json", encoding="utf-8"))
-            except Exception:
-                published = {}
+                if (p["id"] + ":" + token) in published or not _media_ready(p):
+                    continue
+                print(
+                    f"schedule: publishing {p['id']} to {token} (slot {slot:%H:%M} BRT)",
+                    flush=True,
+                )
+                with LOCK:
+                    fresh = find_post(load_cal(), p["id"])
+                    if not fresh or not fresh.get("approved"):
+                        continue
+                    res = do_publish(today, "pt", [token], False)
+                print(f"schedule: {p['id']} {token} -> {res}", flush=True)
+                try:
+                    published = json.load(
+                        open("state/published.json", encoding="utf-8")
+                    )
+                except Exception:
+                    published = {}
 
 
 def scheduler_loop():

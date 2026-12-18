@@ -242,9 +242,9 @@ def main():
     check_env(lang, lang_posts, only)
     if lang == "pt":
         extra = []
-        if "instagram" in only:
+        if "instagram" in only or "instagram-fluencia" in only:
             extra += ["IG_USER_ID_IT", "IG_TOKEN_IT"]
-        if "facebook" in only:
+        if "facebook" in only or "facebook-fluencia" in only:
             extra += ["FB_PAGE_ID_IT", "FB_PAGE_TOKEN_IT"]
         missing_extra = [n for n in extra if not os.environ.get(n)]
         if missing_extra:
@@ -273,7 +273,11 @@ def main():
             ]
         targets.append(("tiktok", tiktok, lang))
         for name, fn, tlang in targets:
-            if name not in only and name.split("-")[0] not in only:
+            base = name.split("-")[0]
+            wanted = name in only or (
+                name != "tiktok" and base in only and (base + "-pt") not in only
+            )
+            if not wanted:
                 continue
             key = f"{p['id']}:{name}"
             if key in done:
