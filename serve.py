@@ -375,6 +375,16 @@ class H(SimpleHTTPRequestHandler):
                         )
                     p["approved"] = bool(body.get("approved"))
                     save_cal(cal)
+                    # Sync the approval to main so the cloud (GitHub Actions)
+                    # scheduler sees it even when this computer is off.
+                    try:
+                        run(["git", "add", CAL])
+                        run(["git", "commit", "-m", f"approve {p['id']}"])
+                        rc, out = run(["git", "push", "origin", "HEAD:main"])
+                        if rc != 0:
+                            print("approve sync push failed:", out, flush=True)
+                    except Exception as e:
+                        print("approve sync failed:", e, flush=True)
                     return self.reply(200, {"ok": True, "approved": p["approved"]})
                 if self.path == "/api/caption":
                     cal = load_cal()
@@ -423,10 +433,16 @@ if __name__ == "__main__":
         pass
     for s in servers[1:]:
         threading.Thread(target=s.serve_forever, daemon=True).start()
-    threading.Thread(target=scheduler_loop, daemon=True).start()
-    print(
-        "Schedule active (America/Sao_Paulo): Facebook midday, Instagram afternoon per weekday.",
-        flush=True,
-    )
+    if os.environ.get("LOCAL_SCHEDULER") == "1":
+        threading.Thread(target=scheduler_loop, daemon=True).start()
+        print(
+            "Local schedule active (America/Sao_Paulo): Facebook midday, Instagram afternoon per weekday.",
+            flush=True,
+        )
+    else:
+        print(
+            "Cloud schedule active (GitHub Actions, America/Sao_Paulo); local scheduler off.",
+            flush=True,
+        )
     print(f"Dashboard on http://localhost:{PORT}/dashboard/", flush=True)
     servers[0].serve_forever()

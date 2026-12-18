@@ -1,16 +1,31 @@
 name: daily-post
 on:
   schedule:
-    # Brazil: 12:00 America/Sao_Paulo (BRT, UTC-3, no nationwide DST now) -> 15:00 UTC
-    - cron: "0 15 * * *"
+    # Best-time slots in Brazil time (America/Sao_Paulo, UTC-3, no DST).
+    # Facebook: midday. Instagram: afternoon (per weekday, Sun midday).
+    # Cron runs in UTC; schedule strings select the channel in the publish step.
+    - cron: "0 15 * * 0-5"  # FB Sun-Fri 12:00 BRT
+    - cron: "0 14 * * 6"    # Sat 11:00 BRT, both channels
+    - cron: "0 15 * * 0"    # IG Sun 12:00 BRT
+    - cron: "0 18 * * 1,2"  # IG Mon/Tue 15:00 BRT
+    - cron: "0 20 * * 3"    # IG Wed 17:00 BRT
+    - cron: "0 16 * * 4"    # IG Thu 13:00 BRT
+    - cron: "0 19 * * 5"    # IG Fri 16:00 BRT
   workflow_dispatch:
     inputs:
       lang:
         description: "pt only for now"
         default: "pt"
         required: true
+      channels:
+        description: "Manual run channels"
+        default: "instagram,facebook"
+        required: false
 permissions:
   contents: write
+concurrency:
+  group: botnet-publish
+  cancel-in-progress: false
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -22,13 +37,22 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Publish today's approved post
+      - name: Publish scheduled slot (Brazil time)
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_CHANNELS: ${{ inputs.channels }}
         run: |
-          case "${{ github.event.schedule }}" in
-            "0 15 * * *") L=pt ;;
-            *) L=pt ;;
+          case "$SCHEDULE" in
+            "0 15 * * 0-5") CH=facebook ;;
+            "0 14 * * 6") CH=instagram,facebook ;;
+            "0 15 * * 0") CH=instagram ;;
+            "0 18 * * 1,2") CH=instagram ;;
+            "0 20 * * 3") CH=instagram ;;
+            "0 16 * * 4") CH=instagram ;;
+            "0 19 * * 5") CH=instagram ;;
+            *) CH="${INPUT_CHANNELS:-instagram,facebook}" ;;
           esac
-          python publish.py run --lang "$L"
+          python publish.py run --lang pt --date "$(TZ=America/Sao_Paulo date +%F)" --channels "$CH"
       - name: Save state
         if: always()
         run: |
