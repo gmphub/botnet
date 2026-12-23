@@ -259,8 +259,22 @@ def main():
         else {}
     )
     failed = False
+    try:
+        from zoneinfo import ZoneInfo
+
+        today_brt = (
+            datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+        )
+    except Exception:
+        today_brt = datetime.date.today().isoformat()
     for p in cal["posts"]:
         if p["lang"] != lang or p["date"] != day:
+            continue
+        # One post per day: never publish a post before its calendar date.
+        if day > today_brt:
+            print(
+                f"skip {p['id']}: scheduled for {day}, not due yet (today {today_brt} BRT)"
+            )
             continue
         if not p.get("approved"):
             print(f"skip {p['id']}: not approved")
