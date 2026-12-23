@@ -274,8 +274,15 @@ def main():
         targets.append(("tiktok", tiktok, lang))
         for name, fn, tlang in targets:
             base = name.split("-")[0]
-            wanted = name in only or (
-                name != "tiktok" and base in only and (base + "-pt") not in only
+            wanted = (
+                name in only
+                or (name + "-pt") in only
+                or (
+                    name != "tiktok"
+                    and base in only
+                    and (base + "-pt") not in only
+                    and (base + "-fluencia") not in only
+                )
             )
             if not wanted:
                 continue

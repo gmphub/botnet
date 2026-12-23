@@ -37,14 +37,50 @@ def find_post(cal, pid):
     return next((p for p in cal["posts"] if p["id"] == pid), None)
 
 
+def _sync_state_from_main():
+    """Merge the cloud's published-state (origin/main) into our local files.
+
+    The GitHub Actions runs record published keys on main. Local publishes
+    must never overwrite those - merging keeps both sides' keys."""
+    run(["git", "fetch", "origin", "main"])
+    for name in ("published.json", "media_ids.json"):
+        path = os.path.join("state", name)
+        try:
+            remote = json.loads(run(["git", "show", f"origin/main:{path}"])[1] or "{}")
+        except Exception:
+            remote = {}
+        try:
+            local = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            local = {}
+        merged = dict(remote)
+        merged.update(local)
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(merged, f, indent=2)
+        except Exception as e:
+            print(f"state sync {name} failed:", e, flush=True)
+
+
+def _commit_push(msg):
+    rc, out = run(["git", "commit", "-m", msg])
+    rc, out = run(["git", "push", "origin", "HEAD:main"])
+    if rc != 0:
+        # Remote moved (e.g. a cloud run committed state): rebase and retry.
+        run(["git", "pull", "--rebase", "origin", "main"])
+        rc, out = run(["git", "push", "origin", "HEAD:main"])
+    return rc, out
+
+
 def do_publish(date, lang, channels, dry):
     py = sys.executable
     log = []
     if not dry:
+        _sync_state_from_main()
         # media must be public before Instagram/Facebook fetch it
-        run(["git", "add", "out", CAL])
+        run(["git", "add", "out", CAL, "state"])
         rc, out = run(["git", "commit", "-m", f"publish {lang} {date}"])
-        rc, out = run(["git", "push", "origin", "HEAD:main"])
+        rc, out = _commit_push(f"publish {lang} {date}")
         if rc != 0:
             return {
                 "ok": False,
@@ -66,9 +102,10 @@ def do_publish(date, lang, channels, dry):
         cmd.append("--dry-run")
     rc, out = run(cmd)
     if not dry:
+        _sync_state_from_main()
         run(["git", "add", "state"])
         run(["git", "commit", "-m", f"state {date}"])
-        run(["git", "push", "origin", "HEAD:main"])
+        _commit_push(f"state {date}")
     if "Missing env vars" in out:
         return {
             "ok": False,
@@ -383,9 +420,10 @@ class H(SimpleHTTPRequestHandler):
                     # Sync the approval to main so the cloud (GitHub Actions)
                     # scheduler sees it even when this computer is off.
                     try:
+                        run(["git", "fetch", "origin", "main"])
                         run(["git", "add", CAL])
                         run(["git", "commit", "-m", f"approve {p['id']}"])
-                        rc, out = run(["git", "push", "origin", "HEAD:main"])
+                        rc, out = _commit_push(f"approve {p['id']}")
                         if rc != 0:
                             print("approve sync push failed:", out, flush=True)
                     except Exception as e:
